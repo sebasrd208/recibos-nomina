@@ -57,6 +57,21 @@ public class UsuariosService implements UserDetailsService {
         return user;
     }
 
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        UsuariosDTO usuario = obtenerUsuario(username);
+
+        if(usuario == null) {
+            throw new UsernameNotFoundException("Usuario no encontrado");
+        }
+
+        return User.builder()
+                .username(usuario.getUsuario())
+                .password(usuario.getPassword())
+                .roles(String.valueOf(usuario.getRol()))
+                .build();
+    }
+
     public void insertarUsuarios(UsuariosDTO dto) {
         Map<String, Object> params = new HashMap<>();
         params.put("PA_USER", dto.getUsuario());
@@ -98,22 +113,6 @@ public class UsuariosService implements UserDetailsService {
         } catch (DataAccessException s) {
             throw new RuntimeException(s.getMostSpecificCause().getMessage());
         }
-    }
-
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UsuariosDTO usuario = obtenerUsuario(username);
-
-        if(usuario == null) {
-            throw new UsernameNotFoundException("Usuario no encontrado");
-        }
-
-        return User.builder()
-                .username(usuario.getUsuario())
-                .password(usuario.getPassword())
-                .roles(String.valueOf(usuario.getRol()))
-                .build();
-
     }
 
     public void borrarUsuario(String username){

@@ -1,12 +1,9 @@
 package com.example.mybatis.mappers;
 
 import java.util.Map;
-import com.example.mybatis.dto.UsuariosDTO;
-import com.example.mybatis.dto.EmpleadoDTO;
-import com.example.mybatis.dto.CompaniaDTO;
-import com.example.mybatis.dto.DocumentoDTO;
+
+import com.example.mybatis.dto.*;
 import org.apache.ibatis.annotations.Result;
-import com.example.mybatis.dto.SueldoNetoDTO;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Mapper;
@@ -290,5 +287,108 @@ public interface MapeoGeneral {
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(SueldoNetoDTO.class)
     public void SP_GETNOMINA(Map<String, Object> params);
+
+
+    //-----------------------------------------PASSKEY------------------------------------------------
+
+    @Results(
+            id = "r_SP_GET_PASSKEY_USUARIO",
+            value = {
+                    @Result(property = "idPasskeyUsuario", column = "ID_PASSKEY_USUARIO", id = true),
+                    @Result(property = "idUsuario", column = "ID_USUARIO"),
+                    @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
+                    @Result(property = "username", column = "USERNAME"),
+                    @Result(property = "displayName", column = "DISPLAY_NAME"),
+                    @Result(property = "fechaRegistro", column = "FECHA_REGISTRO")
+            }
+    )
+    @Select(GeneralValue.SP_GET_PASSKEY_USUARIO)
+    @Options(statementType = StatementType.CALLABLE)
+    @ResultType(PasskeyUsuarioDTO.class)
+    public void SP_GET_PASSKEY_USUARIO(Map<String, Object> params);
+
+
+    @Results(
+            id = "r_SP_GET_PASSKEY_USUARIO_ID",
+            value = {
+                    @Result(property = "idPasskeyUsuario", column = "ID_PASSKEY_USUARIO", id = true),
+                    @Result(property = "idUsuario", column = "ID_USUARIO"),
+                    @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
+                    @Result(property = "username", column = "USERNAME"),
+                    @Result(property = "displayName", column = "DISPLAY_NAME"),
+                    @Result(property = "fechaRegistro", column = "FECHA_REGISTRO")
+            }
+    )
+    @Select(GeneralValue.SP_GET_PASSKEY_USUARIO_ID)
+    @Options(statementType = StatementType.CALLABLE)
+    @ResultType(PasskeyUsuarioDTO.class)
+    public void SP_GET_PASSKEY_USUARIO_ID(Map<String, Object> params);
+
+
+    @Select(GeneralValue.SP_SET_PASSKEY_USUARIO)
+    @Options(statementType = StatementType.CALLABLE)
+    public void SP_SET_PASSKEY_USUARIO(Map<String, Object> params);
+
+
+    @Results(
+            id = "r_SP_GET_PASSKEY_CREDENCIAL",
+            value = {
+                    @Result(property = "credentialId", column = "CREDENTIAL_ID", id = true),
+                    @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
+                    @Result(property = "publicKey", column = "PUBLIC_KEY"),
+                    @Result(property = "signatureCount", column = "SIGNATURE_COUNT"),
+                    @Result(property = "credentialType", column = "CREDENTIAL_TYPE"),
+                    @Result(property = "transports", column = "TRANSPORTS"),
+                    @Result(property = "backupEligible", column = "BACKUP_ELIGIBLE"),
+                    @Result(property = "backupState", column = "BACKUP_STATE"),
+                    @Result(property = "uvInitialized", column = "UV_INITIALIZED"),
+                    @Result(property = "label", column = "LABEL"),
+                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT"),
+                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA")
+            }
+    )
+    @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIAL)
+    @Options(statementType = StatementType.CALLABLE)
+    @ResultType(PasskeyCredencialDTO.class)
+    public void SP_GET_PASSKEY_CREDENCIAL(Map<String, Object> params);
+
+
+    @Results(
+            id = "r_SP_GET_PASSKEY_CREDENCIALES",
+            value = {
+                    @Result(property = "credentialId", column = "CREDENTIAL_ID", id = true),
+                    @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
+                    @Result(property = "publicKey", column = "PUBLIC_KEY"),
+                    @Result(property = "signatureCount", column = "SIGNATURE_COUNT"),
+                    @Result(property = "credentialType", column = "CREDENTIAL_TYPE"),
+                    @Result(property = "transports", column = "TRANSPORTS"),
+                    @Result(property = "backupEligible", column = "BACKUP_ELIGIBLE"),
+                    @Result(property = "backupState", column = "BACKUP_STATE"),
+                    @Result(property = "uvInitialized", column = "UV_INITIALIZED"),
+                    @Result(property = "label", column = "LABEL"),
+                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT"),
+                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA")
+            }
+    )
+    @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIALES)
+    @Options(statementType = StatementType.CALLABLE)
+    @ResultType(PasskeyCredencialDTO.class)
+    public void SP_GET_PASSKEY_CREDENCIALES(Map<String, Object> params);
+
+    @Select(GeneralValue.SP_SET_PASSKEY_CREDENCIAL)
+    @Options(statementType = StatementType.CALLABLE)
+    public void SP_SET_PASSKEY_CREDENCIAL(Map<String, Object> params);
+
+    @Select(GeneralValue.SP_UPD_PASSKEY_SIGN_COUNT)
+    @Options(statementType = StatementType.CALLABLE)
+    public void SP_UPD_PASSKEY_SIGN_COUNT(Map<String, Object> params);
+
+    @Select(GeneralValue.SP_DEL_PASSKEY_CREDENCIAL)
+    @Options(statementType = StatementType.CALLABLE)
+    public void SP_DEL_PASSKEY_CREDENCIAL(Map<String, Object> params);
+
+    @Select(GeneralValue.SP_DEL_PASSKEY_USUARIO)
+    @Options(statementType = StatementType.CALLABLE)
+    public void SP_DEL_PASSKEY_USUARIO(Map<String, Object> params);
 
 }

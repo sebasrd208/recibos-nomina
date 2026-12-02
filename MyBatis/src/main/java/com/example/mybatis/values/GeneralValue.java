@@ -177,4 +177,73 @@ public class GeneralValue {
             + " #{PA_EMPLEADO,  mode=IN, jdbcType=CLOB}"
             + ")}";
 
+    //-----------------------------------------PASSKEY------------------------------------------------
+
+    public static final String SP_SET_PASSKEY_USUARIO
+            = "{ call PA_USUARIO_PASSKEY.SP_SET_PASSKEY_USUARIO ("
+            + "  #{PA_ID_USUARIO,         mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_WEBAUTHN_USER_ID,   mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
+    public static final String SP_GET_PASSKEY_USUARIO
+            = "{ call PA_USUARIO_PASSKEY.SP_GET_PASSKEY_USUARIO ("
+            + "  #{PA_USERNAME, mode=IN, jdbcType=VARCHAR},"
+            + "  #{rec_cursor,  mode=OUT, jdbcType=CURSOR, javaType=ResultSet, resultMap=r_SP_GET_PASSKEY_USUARIO}"
+            + ")}";
+
+    public static final String SP_GET_PASSKEY_USUARIO_ID
+            = "{ call PA_USUARIO_PASSKEY.SP_GET_PASSKEY_USUARIO_ID ("
+            + "  #{PA_WEBAUTHN_USER_ID, mode=IN, jdbcType=VARCHAR},"
+            + "  #{rec_cursor,          mode=OUT, jdbcType=CURSOR, javaType=ResultSet, resultMap=r_SP_GET_PASSKEY_USUARIO_ID}"
+            + ")}";
+
+    public static final String SP_SET_PASSKEY_CREDENCIAL
+            = "{ call PA_USUARIO_PASSKEY.SP_SET_PASSKEY_CREDENCIAL ("
+            + "  #{PA_CREDENTIAL_ID,             mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_WEBAUTHN_USER_ID,           mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_PUBLIC_KEY,                 mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_SIGNATURE_COUNT,            mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_CREDENTIAL_TYPE,            mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_TRANSPORTS,                 mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_BACKUP_ELIGIBLE,            mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_BACKUP_STATE,               mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_UV_INITIALIZED,             mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_LABEL,                      mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_ATTESTATION_OBJECT,         mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_ATTESTATION_CLIENT_DATA,    mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
+    public static final String SP_GET_PASSKEY_CREDENCIAL
+            = "{ call PA_USUARIO_PASSKEY.SP_GET_PASSKEY_CREDENCIAL ("
+            + "  #{PA_CREDENTIAL_ID, mode=IN, jdbcType=VARCHAR},"
+            + "  #{rec_cursor,       mode=OUT, jdbcType=CURSOR, javaType=ResultSet, resultMap=r_SP_GET_PASSKEY_CREDENCIAL}"
+            + ")}";
+
+    public static final String SP_GET_PASSKEY_CREDENCIALES
+            = "{ call PA_USUARIO_PASSKEY.SP_GET_PASSKEY_CREDENCIALES ("
+            + "  #{PA_WEBAUTHN_USER_ID, mode=IN, jdbcType=VARCHAR},"
+            + "  #{rec_cursor,          mode=OUT, jdbcType=CURSOR, javaType=ResultSet, resultMap=r_SP_GET_PASSKEY_CREDENCIALES}"
+            + ")}";
+
+    public static final String SP_UPD_PASSKEY_SIGN_COUNT
+            = "{ call PA_USUARIO_PASSKEY.SP_UPD_PASSKEY_SIGN_COUNT ("
+            + "  #{PA_CREDENTIAL_ID,  mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_SIGNATURE_COUNT, mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
+    public static final String SP_DEL_PASSKEY_CREDENCIAL
+            = "{ call PA_USUARIO_PASSKEY.SP_DEL_PASSKEY_CREDENCIAL ("
+            + "  #{PA_CREDENTIAL_ID, mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
+    public static final String SP_DEL_PASSKEY_USUARIO
+            = "{ call PA_USUARIO_PASSKEY.SP_DEL_PASSKEY_USUARIO ("
+            + "  #{PA_ID_USUARIO, mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
 }
