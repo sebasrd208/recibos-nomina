@@ -3,18 +3,21 @@ package com.example.mybatis.service;
 import java.util.Map;
 import java.util.List;
 import java.util.HashMap;
-
-import com.example.mybatis.dto.*;
+import java.util.HexFormat;
 import org.jspecify.annotations.Nullable;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import com.example.mybatis.dto.UsuariosDTO;
 import org.springframework.stereotype.Service;
 import com.example.mybatis.mappers.MapeoGeneral;
+import com.example.mybatis.dto.PasskeyUsuarioDTO;
+import com.example.mybatis.dto.PasskeyEliminarDTO;
+import com.example.mybatis.dto.PasskeySignCountDTO;
 import org.springframework.dao.DataAccessException;
-import org.springframework.beans.factory.annotation.Autowired;
-import java.util.HexFormat;
+import com.example.mybatis.dto.PasskeyCredencialDTO;
 import org.springframework.security.web.webauthn.api.Bytes;
-import org.springframework.security.web.webauthn.api.ImmutablePublicKeyCredentialUserEntity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.webauthn.api.PublicKeyCredentialUserEntity;
+import org.springframework.security.web.webauthn.api.ImmutablePublicKeyCredentialUserEntity;
 import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository;
 
 @Service
@@ -36,7 +39,9 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository  
         List<PasskeyUsuarioDTO> usuarios =
                 (List<PasskeyUsuarioDTO>) params.get("rec_cursor");
 
-        return usuarios.get(0);
+        return usuarios == null || usuarios.isEmpty()
+                ? null
+                : usuarios.get(0);
     }
 
     public PasskeyUsuarioDTO obtenerUsuarioPorWebauthnId(String webauthnUserId) {
@@ -49,7 +54,9 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository  
         List<PasskeyUsuarioDTO> usuarios =
                 (List<PasskeyUsuarioDTO>) params.get("rec_cursor");
 
-        return usuarios.get(0);
+        return usuarios == null || usuarios.isEmpty()
+                ? null
+                : usuarios.get(0);
     }
 
     public void registrarUsuario(PasskeyUsuarioDTO dto) {
@@ -224,5 +231,9 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository  
         dto.setIdUsuario(usuario.getIdUsuario());
 
         eliminarUsuario(dto);
+    }
+
+    private byte[] convertirABytes(String valor) {
+        return valor == null ? null : HexFormat.of().parseHex(valor);
     }
 }

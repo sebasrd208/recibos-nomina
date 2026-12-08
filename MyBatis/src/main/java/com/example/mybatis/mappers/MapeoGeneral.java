@@ -2,6 +2,7 @@ package com.example.mybatis.mappers;
 
 import java.util.Map;
 
+import com.example.mybatis.config.HexBlobTypeHandler;
 import com.example.mybatis.dto.*;
 import org.apache.ibatis.annotations.Result;
 import org.apache.ibatis.annotations.Results;
@@ -11,6 +12,7 @@ import org.apache.ibatis.annotations.Options;
 import com.example.mybatis.values.GeneralValue;
 import org.apache.ibatis.mapping.StatementType;
 import org.apache.ibatis.annotations.ResultType;
+import org.apache.ibatis.type.JdbcType;
 
 @Mapper
 public interface MapeoGeneral {
@@ -329,13 +331,12 @@ public interface MapeoGeneral {
     @Options(statementType = StatementType.CALLABLE)
     public void SP_SET_PASSKEY_USUARIO(Map<String, Object> params);
 
-
     @Results(
             id = "r_SP_GET_PASSKEY_CREDENCIAL",
             value = {
                     @Result(property = "credentialId", column = "CREDENTIAL_ID", id = true),
                     @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
-                    @Result(property = "publicKey", column = "PUBLIC_KEY"),
+                    @Result(property = "publicKey", column = "PUBLIC_KEY", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class),
                     @Result(property = "signatureCount", column = "SIGNATURE_COUNT"),
                     @Result(property = "credentialType", column = "CREDENTIAL_TYPE"),
                     @Result(property = "transports", column = "TRANSPORTS"),
@@ -343,8 +344,8 @@ public interface MapeoGeneral {
                     @Result(property = "backupState", column = "BACKUP_STATE"),
                     @Result(property = "uvInitialized", column = "UV_INITIALIZED"),
                     @Result(property = "label", column = "LABEL"),
-                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT"),
-                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA")
+                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class),
+                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA_JSON", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class)
             }
     )
     @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIAL)
@@ -352,13 +353,12 @@ public interface MapeoGeneral {
     @ResultType(PasskeyCredencialDTO.class)
     public void SP_GET_PASSKEY_CREDENCIAL(Map<String, Object> params);
 
-
     @Results(
             id = "r_SP_GET_PASSKEY_CREDENCIALES",
             value = {
                     @Result(property = "credentialId", column = "CREDENTIAL_ID", id = true),
                     @Result(property = "webauthnUserId", column = "WEBAUTHN_USER_ID"),
-                    @Result(property = "publicKey", column = "PUBLIC_KEY"),
+                    @Result(property = "publicKey", column = "PUBLIC_KEY", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class),
                     @Result(property = "signatureCount", column = "SIGNATURE_COUNT"),
                     @Result(property = "credentialType", column = "CREDENTIAL_TYPE"),
                     @Result(property = "transports", column = "TRANSPORTS"),
@@ -366,8 +366,8 @@ public interface MapeoGeneral {
                     @Result(property = "backupState", column = "BACKUP_STATE"),
                     @Result(property = "uvInitialized", column = "UV_INITIALIZED"),
                     @Result(property = "label", column = "LABEL"),
-                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT"),
-                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA")
+                    @Result(property = "attestationObject", column = "ATTESTATION_OBJECT", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class),
+                    @Result(property = "attestationClientData", column = "ATTESTATION_CLIENT_DATA_JSON", jdbcType = JdbcType.BLOB, typeHandler = HexBlobTypeHandler.class)
             }
     )
     @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIALES)

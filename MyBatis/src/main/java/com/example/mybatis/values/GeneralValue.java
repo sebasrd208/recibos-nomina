@@ -202,7 +202,7 @@ public class GeneralValue {
             = "{ call PA_USUARIO_PASSKEY.SP_SET_PASSKEY_CREDENCIAL ("
             + "  #{PA_CREDENTIAL_ID,             mode=IN, jdbcType=VARCHAR},"
             + "  #{PA_WEBAUTHN_USER_ID,           mode=IN, jdbcType=VARCHAR},"
-            + "  #{PA_PUBLIC_KEY,                 mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_PUBLIC_KEY,                 mode=IN, jdbcType=CLOB},"
             + "  #{PA_SIGNATURE_COUNT,            mode=IN, jdbcType=VARCHAR},"
             + "  #{PA_CREDENTIAL_TYPE,            mode=IN, jdbcType=VARCHAR},"
             + "  #{PA_TRANSPORTS,                 mode=IN, jdbcType=VARCHAR},"
@@ -210,8 +210,8 @@ public class GeneralValue {
             + "  #{PA_BACKUP_STATE,               mode=IN, jdbcType=VARCHAR},"
             + "  #{PA_UV_INITIALIZED,             mode=IN, jdbcType=VARCHAR},"
             + "  #{PA_LABEL,                      mode=IN, jdbcType=VARCHAR},"
-            + "  #{PA_ATTESTATION_OBJECT,         mode=IN, jdbcType=VARCHAR},"
-            + "  #{PA_ATTESTATION_CLIENT_DATA,    mode=IN, jdbcType=VARCHAR}"
+            + "  #{PA_ATTESTATION_OBJECT,         mode=IN, jdbcType=CLOB},"
+            + "  #{PA_ATTESTATION_CLIENT_DATA,    mode=IN, jdbcType=CLOB}"
             + ")"
             + "}";
 

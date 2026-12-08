@@ -1,12 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-
 import Login from './pages/Login';
-
 import ProtectedRoute from './Components/ProtectedRoute';
 import RoleRoute from './Components/RoleRoute';
 import MainLayout from './Components/MainLayout';
 import PublicRoute from './Components/PublicRoute';
-
 import Registro from './pages/Registro';
 import RecuperarPassword from './pages/RecuperarPassword';
 import ListarDocumentos from './pages/ListarDocumentos';
@@ -19,8 +16,26 @@ import EditarEmpleados from './pages/EditarEmpleados';
 import EditarCompania from './pages/EditarCompanias';
 import EditarUsuarios from './pages/EditarUsuarios';
 import Guardar from './pages/Guardar';
+import { useEffect } from 'react';
 
 function App() {
+  useEffect(() => {
+
+    console.log("Origen:", window.location.origin);
+
+    console.log("Contexto seguro:", window.isSecureContext);
+
+    console.log(
+      "WebAuthn:",
+      typeof window.PublicKeyCredential
+    );
+
+    console.log(
+      "Credentials:",
+      typeof navigator.credentials
+    );
+
+  }, []);
   return (
     <Routes>
       <Route element={<PublicRoute />}>
