@@ -22,6 +22,7 @@ public class MainActivity extends BridgeActivity {
             WebSettingsCompat.setWebAuthenticationSupport(
                     webView.getSettings(),
                     WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
+
         }
 
         getWindow().setFlags(
