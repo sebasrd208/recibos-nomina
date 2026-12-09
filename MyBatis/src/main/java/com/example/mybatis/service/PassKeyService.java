@@ -84,7 +84,9 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository  
         List<PasskeyCredencialDTO> credenciales =
                 (List<PasskeyCredencialDTO>) params.get("rec_cursor");
 
-        return credenciales.get(0);
+        return credenciales == null || credenciales.isEmpty()
+                ? null
+                : credenciales.get(0);
     }
 
     public List<PasskeyCredencialDTO> obtenerCredenciales(String webauthnUserId) {

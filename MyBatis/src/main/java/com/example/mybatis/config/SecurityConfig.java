@@ -36,6 +36,12 @@ public class SecurityConfig {
 
         http.httpBasic(Customizer.withDefaults());
 
+        http.webAuthn(webAuth ->{
+            webAuth.rpName("Sistema de Nómina");
+            webAuth.rpId("localhost");
+            webAuth.allowedOrigins("http://localhost");
+        });
+
         return http.build();
     }
 
