@@ -4,6 +4,7 @@ export const crearAxios = (baseURL) => {
 
     const instancia = axios.create({
         baseURL,
+        withCredentials: true,
         headers: {
             'Content-Type': 'application/json'
         }

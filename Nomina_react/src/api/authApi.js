@@ -1,6 +1,7 @@
 import { crearAxios } from './axiosConfig';
 
-const axiosConfig = crearAxios('http://192.168.1.70:8090/usuarios');
+const axiosConfig = crearAxios('https://'+window.location.hostname+':8090/usuarios');
+//const axiosConfig = crearAxios('http://192.168.1.70:8090/usuarios');
 //const axiosConfig = crearAxios('http://localhost:8090/usuarios');
 
 export const authApi = {

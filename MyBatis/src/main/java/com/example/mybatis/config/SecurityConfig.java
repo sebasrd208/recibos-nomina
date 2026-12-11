@@ -39,7 +39,7 @@ public class SecurityConfig {
         http.webAuthn(webAuth ->{
             webAuth.rpName("Sistema de Nómina");
             webAuth.rpId("localhost");
-            webAuth.allowedOrigins("http://localhost");
+            webAuth.allowedOrigins("http://localhost:5173");
         });
 
         return http.build();

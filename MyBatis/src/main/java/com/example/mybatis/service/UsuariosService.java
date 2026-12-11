@@ -30,7 +30,9 @@ public class UsuariosService implements UserDetailsService {
 
         List<UsuariosDTO> usuarios = (List<UsuariosDTO>) params.get("rec_cursor");
 
-        return usuarios.get(0);
+        return usuarios == null || usuarios.isEmpty()
+                ? null
+                : usuarios.get(0);
     }
 
     public List<UsuariosDTO> obtenerUsuarios() {

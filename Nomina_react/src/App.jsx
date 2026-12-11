@@ -10,32 +10,15 @@ import ListarDocumentos from './pages/ListarDocumentos';
 import ListarEmpleados from './pages/ListarEmpleados';
 import ListarCompanias from './pages/ListarCompanias';
 import ListarUsuarios from './pages/ListarUsuarios';
+import ProbarPasskey from './pages/ProbarPasskey';
 import ActualizarPassword from './pages/ActualizarPassword';
 import EditarDocumentos from './pages/EditarDocumentos';
 import EditarEmpleados from './pages/EditarEmpleados';
 import EditarCompania from './pages/EditarCompanias';
 import EditarUsuarios from './pages/EditarUsuarios';
 import Guardar from './pages/Guardar';
-import { useEffect } from 'react';
 
-function App() {
-  useEffect(() => {
-
-    console.log("Origen:", window.location.origin);
-
-    console.log("Contexto seguro:", window.isSecureContext);
-
-    console.log(
-      "WebAuthn:",
-      typeof window.PublicKeyCredential
-    );
-
-    console.log(
-      "Credentials:",
-      typeof navigator.credentials
-    );
-
-  }, []);
+function App() {  
   return (
     <Routes>
       <Route element={<PublicRoute />}>
@@ -44,11 +27,10 @@ function App() {
         <Route path="/registro" element={<Registro />} />
         <Route path="/recuperar-password" element={<RecuperarPassword />} />
       </Route>
-
       {/* Rutas protegidas */}
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
-
+          <Route path="probar-passkey" element={<ProbarPasskey />} />
           {/* Pantalla principal provisional */}
           <Route
             path="listar-companias"

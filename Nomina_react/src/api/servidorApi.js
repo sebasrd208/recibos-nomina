@@ -1,8 +1,8 @@
-
 import { crearAxios } from './axiosConfig';
 
 //const servidorApi = crearAxios('http://localhost:8090');
-const servidorApi = crearAxios('http://192.168.1.70:8090');
+//const servidorApi = crearAxios('http://192.168.1.70:8090');
+const servidorApi = crearAxios('https://'+window.location.hostname+':8090');
 
 export const servidorApiMethods = {
   

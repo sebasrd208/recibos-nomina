@@ -21,7 +21,7 @@ import org.springframework.security.web.webauthn.api.ImmutablePublicKeyCredentia
 import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository;
 
 @Service
-public class PassKeyService implements PublicKeyCredentialUserEntityRepository  {
+public class PassKeyService implements PublicKeyCredentialUserEntityRepository {
 
     @Autowired
     MapeoGeneral mapeo;

@@ -67,8 +67,17 @@ public class PasskeyCredentialRepository implements UserCredentialRepository {
 
         PasskeyCredencialDTO dto = new PasskeyCredencialDTO();
 
+        System.out.println(
+                "Credential ID original: " +
+                        credentialRecord.getCredentialId().toBase64UrlString()
+        );
+
         dto.setCredentialId(
                 credentialRecord.getCredentialId().toBase64UrlString()
+        );
+
+        System.out.println(
+                "Credential ID DTO: " + dto.getCredentialId()
         );
 
         dto.setWebauthnUserId(
