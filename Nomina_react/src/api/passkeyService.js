@@ -1,6 +1,6 @@
 import { crearAxios } from './axiosConfig';
 
-const api = crearAxios('https://'+window.location.hostname+':8090');
+const api = crearAxios('https://192.168.1.72.nip.io:8090');
 
 const base64UrlABytes = (valor) => {
     const base64 = valor
@@ -36,6 +36,7 @@ export const crearCredencialPasskey = async () => {
             id: base64UrlABytes(credencial.id)
         })
     );
+    console.log('Credenciales excluidas: '+JSON.stringify(opciones.excludeCredentials, null, 4));
 
     const credencial = await navigator.credentials.create({
         publicKey: opciones
@@ -59,7 +60,7 @@ export const registrarCredencialPasskey = async (credencial) => {
                 clientExtensionResults: credencial.clientExtensionResults,
                 authenticatorAttachment: credencial.authenticatorAttachment
             },
-            label: 'Windows Hello'
+            label: 'Google Password Manager'
         }
     };
 

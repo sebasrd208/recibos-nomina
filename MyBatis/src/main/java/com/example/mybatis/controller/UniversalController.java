@@ -23,21 +23,13 @@ public class UniversalController {
 
     @PostMapping("/guardar")
     public ResponseEntity<?> guardar(@RequestBody UniversalDTO dto) {
-        try {
-            service.insertar(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Registro exitoso\"}");
-        } catch (RuntimeException s) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getMessage().lines().findFirst().orElse("").trim());
-        }
+        service.insertar(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Registro exitoso\"}");
     }
 
     @DeleteMapping("/borrar")
     public ResponseEntity<?> borradoUniversal(@RequestParam String numEmpleado) {
-        try {
-            service.borradoUniversal(numEmpleado);
-            return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Borrado exitoso\"}");
-        } catch (RuntimeException s) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getMessage().lines().findFirst().orElse("").trim());
-        }
+        service.borradoUniversal(numEmpleado);
+        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Borrado exitoso\"}");
     }
 }

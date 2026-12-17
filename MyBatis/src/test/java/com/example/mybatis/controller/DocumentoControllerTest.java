@@ -6,7 +6,6 @@ import org.mockito.InjectMocks;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.doThrow;
 import org.springframework.http.HttpStatus;
 import static org.mockito.Mockito.doNothing;
 import com.example.mybatis.dto.DocumentoDTO;
@@ -41,23 +40,6 @@ public class DocumentoControllerTest {
     }
 
     @Test
-    void mostrarDocumentos_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Error al consultar documentos")
-        );
-
-        when(service.obtenerDocumentos()).thenThrow(exception);
-
-        ResponseEntity<?> respuesta = controller.mostrarDocumentos();
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al consultar documentos", respuesta.getBody());
-
-        verify(service).obtenerDocumentos();
-    }
-
-    @Test
     void mostrarStatus_debeRetornarListaConStatus200() {
 
         List<DocumentoDTO> lista = List.of(new DocumentoDTO());
@@ -66,22 +48,6 @@ public class DocumentoControllerTest {
 
         assertEquals(HttpStatus.OK, respuesta.getStatusCode());
         assertEquals(lista, respuesta.getBody());
-
-        verify(service).obtenerStatus();
-    }
-
-    @Test
-    void mostrarStatus_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Error al consultar status de documentos")
-        );
-
-        when(service.obtenerStatus()).thenThrow(exception);
-        ResponseEntity<?> respuesta = controller.mostrarStatus();
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al consultar status de documentos", respuesta.getBody());
 
         verify(service).obtenerStatus();
     }
@@ -101,22 +67,6 @@ public class DocumentoControllerTest {
     }
 
     @Test
-    void mostrarStatusUno_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Error al consultar status 1 de documentos")
-        );
-
-        when(service.obtenerStatusUno()).thenThrow(exception);
-        ResponseEntity<?> respuesta = controller.mostrarStatusUno();
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al consultar status 1 de documentos", respuesta.getBody());
-
-        verify(service).obtenerStatusUno();
-    }
-
-    @Test
     void mostrarStatusDos_debeRetornarListaConStatus200() {
 
         List<DocumentoDTO> lista = List.of(new DocumentoDTO());
@@ -126,22 +76,6 @@ public class DocumentoControllerTest {
 
         assertEquals(HttpStatus.OK, respuesta.getStatusCode());
         assertEquals(lista, respuesta.getBody());
-
-        verify(service).obtenerStatusDos();
-    }
-
-    @Test
-    void mostrarStatusDos_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Error al consultar status 2 de documentos")
-        );
-
-        when(service.obtenerStatusDos()).thenThrow(exception);
-        ResponseEntity<?> respuesta = controller.mostrarStatusDos();
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al consultar status 2 de documentos", respuesta.getBody());
 
         verify(service).obtenerStatusDos();
     }
@@ -163,23 +97,6 @@ public class DocumentoControllerTest {
     }
 
     @Test
-    void guardar_debeRetornarBadRequestSiOcurreError() {
-
-        DocumentoDTO dto = new DocumentoDTO();
-
-        doThrow(new RuntimeException("Error al guardar documento"))
-                .when(service)
-                .insertarDocumenctos(dto);
-
-        ResponseEntity<?> respuesta = controller.guardar(dto);
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al guardar documento", respuesta.getBody());
-
-        verify(service).insertarDocumenctos(dto);
-    }
-
-    @Test
     void buscar_debeRetornarCompaniaConStatus200() {
 
         String numEmpleado = "12345";
@@ -196,23 +113,4 @@ public class DocumentoControllerTest {
         verify(service).byNumEmpleado(numEmpleado);
     }
 
-    @Test
-    void buscar_debeRetornarBadRequestSiOcurreError() {
-
-        String numEmpleado = "12345";
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Documento no encontrado")
-        );
-
-        when(service.byNumEmpleado(numEmpleado))
-                .thenThrow(exception);
-
-        ResponseEntity<?> respuesta = controller.buscar(numEmpleado);
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Documento no encontrado", respuesta.getBody());
-
-        verify(service).byNumEmpleado(numEmpleado);
-    }
 }

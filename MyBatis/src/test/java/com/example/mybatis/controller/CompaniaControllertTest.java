@@ -6,7 +6,6 @@ import org.mockito.InjectMocks;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.doThrow;
 import com.example.mybatis.dto.CompaniaDTO;
 import org.springframework.http.HttpStatus;
 import static org.mockito.Mockito.doNothing;
@@ -40,23 +39,6 @@ public class CompaniaControllertTest {
     }
 
     @Test
-    void mostrarCompanias_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Error al consultar compañías")
-        );
-
-        when(servicio.obtenerCompanias()).thenThrow(exception);
-
-        ResponseEntity<?> respuesta = controller.mostrarCompanias();
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al consultar compañías", respuesta.getBody());
-
-        verify(servicio).obtenerCompanias();
-    }
-
-    @Test
     void guardar_debeRetornarCreatedSiInsertaCorrectamente() {
 
         CompaniaDTO dto = new CompaniaDTO();
@@ -72,43 +54,6 @@ public class CompaniaControllertTest {
         );
 
         verify(servicio).insertarCompania(dto);
-    }
-
-    @Test
-    void guardar_debeRetornarBadRequestSiOcurreError() {
-
-        CompaniaDTO dto = new CompaniaDTO();
-
-        doThrow(new RuntimeException("Error al guardar compañía"))
-                .when(servicio)
-                .insertarCompania(dto);
-
-        ResponseEntity<?> respuesta = controller.guardar(dto);
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Error al guardar compañía", respuesta.getBody());
-
-        verify(servicio).insertarCompania(dto);
-    }
-
-    @Test
-    void mostrarEmpresa_debeRetornarBadRequestSiOcurreError() {
-
-        String numEmpleado = "12345";
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("Empleado no encontrado")
-        );
-
-        when(servicio.obtenerEmpleados(numEmpleado))
-                .thenThrow(exception);
-
-        ResponseEntity<?> respuesta = controller.mostrarEmpresa(numEmpleado);
-
-        assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
-        assertEquals("Empleado no encontrado", respuesta.getBody());
-
-        verify(servicio).obtenerEmpleados(numEmpleado);
     }
 
     @Test

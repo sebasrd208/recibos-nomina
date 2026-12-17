@@ -24,61 +24,37 @@ public class DocumentoController {
     
     @GetMapping("/mostrar")
     public ResponseEntity<?> mostrarDocumentos() {
-        try {
-            List<DocumentoDTO> lista = servicio.obtenerDocumentos();
-            return ResponseEntity.ok(lista);
-        }catch(Exception s){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        List<DocumentoDTO> lista = servicio.obtenerDocumentos();
+        return ResponseEntity.ok(lista);
     }
     
     @GetMapping("/status")
     public ResponseEntity<?> mostrarStatus() {
-        try {
-            List<DocumentoDTO> lista = servicio.obtenerStatus();
-            return ResponseEntity.ok(lista);
-        } catch (Exception s) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        List<DocumentoDTO> lista = servicio.obtenerStatus();
+        return ResponseEntity.ok(lista);
     }
 
     @GetMapping("/status-uno")
     public ResponseEntity<?> mostrarStatusUno() {
-        try {
-            List<DocumentoDTO> lista = servicio.obtenerStatusUno();
-            return ResponseEntity.ok(lista);
-        }catch(Exception s){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        List<DocumentoDTO> lista = servicio.obtenerStatusUno();
+        return ResponseEntity.ok(lista);
     }
 
     @GetMapping("/status-dos")
     public ResponseEntity<?> mostrarStatusDos() {
-        try {
-            List<DocumentoDTO> lista = servicio.obtenerStatusDos();
-            return ResponseEntity.ok(lista);
-        }catch(Exception s){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        List<DocumentoDTO> lista = servicio.obtenerStatusDos();
+        return ResponseEntity.ok(lista);
     }
 
     @PostMapping("/guardar")
     public ResponseEntity<?> guardar(@RequestBody DocumentoDTO dto) {
-        try {            
-            servicio.insertarDocumenctos(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Registro exitoso\"}");
-        } catch (RuntimeException s) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getMessage().lines().findFirst().orElse("").trim());
-        }
+        servicio.insertarDocumenctos(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Registro exitoso\"}");
     }
 
     @GetMapping("/buscar")
     public ResponseEntity<?> buscar(@RequestParam String numEmpleado) {
-        try {
-            DocumentoDTO usuario = servicio.byNumEmpleado(numEmpleado);
-            return ResponseEntity.ok(usuario);
-        }catch(Exception s){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        DocumentoDTO usuario = servicio.byNumEmpleado(numEmpleado);
+        return ResponseEntity.ok(usuario);
     }
 }

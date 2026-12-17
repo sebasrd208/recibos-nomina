@@ -52,9 +52,7 @@ public class PasskeyTestController {
     }
 
     @GetMapping("/credentials/{webauthnUserId}")
-    public ResponseEntity<?> obtenerCredenciales(
-            @PathVariable String webauthnUserId) {
-
+    public ResponseEntity<?> obtenerCredenciales(@PathVariable String webauthnUserId) {
         Bytes userId = new Bytes(
                 HexFormat.of().parseHex(webauthnUserId)
         );

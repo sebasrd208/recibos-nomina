@@ -25,12 +25,8 @@ public class EnvioController {
 
     @PostMapping("/pendientes")
     public ResponseEntity<?> enviarCorreosPendientes(){
-        try {
-            ResultadoEnvioDTO resultado = servicio.procesoEnvioCorreos();
-            return ResponseEntity.ok(resultado);
-        }catch(Exception s){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(s.getCause().getMessage().lines().findFirst().orElse("").trim());
-        }
+        ResultadoEnvioDTO resultado = servicio.procesoEnvioCorreos();
+        return ResponseEntity.ok(resultado);
     }
 
     @PatchMapping("/sueldo/pdf")
@@ -55,16 +51,7 @@ public class EnvioController {
 
     @PostMapping("/pendiente")
     public ResponseEntity<?> enviarCorreosPorEmpleado(@RequestParam String numEmpleado){
-
-        try {
-            EnvioDTO resultado = servicio.procesoEnvioCorreoPorEmpleado(numEmpleado);
-            return ResponseEntity.ok(resultado);
-        }catch(Exception s){
-            String mensaje = s.getCause() != null
-                    ? s.getCause().getMessage()
-                    : s.getMessage();
-
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(mensaje);
-        }
+        EnvioDTO resultado = servicio.procesoEnvioCorreoPorEmpleado(numEmpleado);
+        return ResponseEntity.ok(resultado);
     }
 }

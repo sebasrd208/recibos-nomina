@@ -8,7 +8,6 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.never;
 import com.example.mybatis.dto.EnvioDTO;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.doThrow;
 import jakarta.servlet.ServletOutputStream;
 import org.springframework.http.HttpStatus;
 import static org.mockito.Mockito.anyString;
@@ -33,33 +32,6 @@ public class EnvioControllerTest {
 
     @InjectMocks
     EnvioController controller;
-
-    @Test
-    void enviarCorreosPendientes_debeRetornarBadRequestSiOcurreError() {
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("No se pudo enviar el correo")
-        );
-
-        doThrow(exception)
-                .when(servicio)
-                .procesoEnvioCorreos();
-
-        ResponseEntity<?> respuesta =
-                controller.enviarCorreosPendientes();
-
-        assertEquals(
-                HttpStatus.BAD_REQUEST,
-                respuesta.getStatusCode()
-        );
-
-        assertEquals(
-                "No se pudo enviar el correo",
-                respuesta.getBody()
-        );
-
-        verify(servicio).procesoEnvioCorreos();
-    }
 
     @Test
     void enviarCorreosPendientes_debeRetornarOk() {
@@ -167,35 +139,6 @@ public class EnvioControllerTest {
         );
 
         verify(servicio).generatePdfSueldoNeto(numEmpleado);
-    }
-
-    @Test
-    void enviarCorreosPorEmpleado_debeRetornarBadRequestSiOcurreError() {
-
-        String numEmpleado = "10055148";
-
-        RuntimeException exception = new RuntimeException(
-                new RuntimeException("No se pudo enviar el correo")
-        );
-
-        doThrow(exception)
-                .when(servicio)
-                .procesoEnvioCorreoPorEmpleado(numEmpleado);
-
-        ResponseEntity<?> respuesta =
-                controller.enviarCorreosPorEmpleado(numEmpleado);
-
-        assertEquals(
-                HttpStatus.BAD_REQUEST,
-                respuesta.getStatusCode()
-        );
-
-        assertEquals(
-                "No se pudo enviar el correo",
-                respuesta.getBody()
-        );
-
-        verify(servicio).procesoEnvioCorreoPorEmpleado(numEmpleado);
     }
 
     @Test

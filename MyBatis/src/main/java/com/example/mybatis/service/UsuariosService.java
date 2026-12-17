@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 @Service
@@ -49,11 +50,11 @@ public class UsuariosService implements UserDetailsService {
         UsuariosDTO user = obtenerUsuario(usuario);
 
         if (user == null) {
-            return null;
+            throw new RuntimeException("No existe el usuario");
         }
 
         if (!encoder.matches(password, user.getPassword())) {
-            return null;
+            throw new BadCredentialsException("Datos de acceso incorrectos");
         }
 
         return user;
@@ -113,7 +114,7 @@ public class UsuariosService implements UserDetailsService {
         try {
             mapeo.SP_UPDTPASSWORD(params);
         } catch (DataAccessException s) {
-            throw new RuntimeException(s.getMostSpecificCause().getMessage());
+                throw new RuntimeException(s.getMostSpecificCause().getMessage());
         }
     }
 

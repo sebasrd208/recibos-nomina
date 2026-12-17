@@ -36,10 +36,10 @@ public class SecurityConfig {
 
         http.httpBasic(Customizer.withDefaults());
 
-        http.webAuthn(webAuth ->{
+        http.webAuthn(webAuth -> {
             webAuth.rpName("Sistema de Nómina");
-            webAuth.rpId("localhost");
-            webAuth.allowedOrigins("http://localhost:5173");
+            webAuth.rpId("192.168.1.72.nip.io");
+            webAuth.allowedOrigins("https://192.168.1.72.nip.io:5173");
         });
 
         return http.build();
@@ -53,7 +53,8 @@ public class SecurityConfig {
                 "http://localhost:4200",
                 "https://localhost",
                 "http://localhost",
-                "http://192.168.1.70:5173"
+                "http://192.168.1.70:5173",
+                "https://192.168.1.72.nip.io:5173"
         ));
 
         configuration.setAllowedMethods(List.of(

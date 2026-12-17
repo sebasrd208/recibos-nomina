@@ -22,26 +22,17 @@ public class HexBlobTypeHandler extends BaseTypeHandler<String> {
     }
 
     @Override
-    public String getNullableResult(
-            ResultSet rs,
-            String columnName
-    ) throws SQLException {
+    public String getNullableResult(ResultSet rs, String columnName) throws SQLException {
         return convertirBlob(rs.getBlob(columnName));
     }
 
     @Override
-    public String getNullableResult(
-            ResultSet rs,
-            int columnIndex
-    ) throws SQLException {
+    public String getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
         return convertirBlob(rs.getBlob(columnIndex));
     }
 
     @Override
-    public String getNullableResult(
-            CallableStatement cs,
-            int columnIndex
-    ) throws SQLException {
+    public String getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
         return convertirBlob(cs.getBlob(columnIndex));
     }
 
