@@ -6,6 +6,8 @@ import java.util.Arrays;
 import java.time.Instant;
 import java.util.HexFormat;
 import java.util.stream.Collectors;
+
+import com.example.mybatis.dto.PasskeySignCountDTO;
 import org.springframework.stereotype.Repository;
 import com.example.mybatis.dto.PasskeyEliminarDTO;
 import com.example.mybatis.dto.PasskeyCredencialDTO;
@@ -24,8 +26,6 @@ public class PasskeyCredentialRepository implements UserCredentialRepository {
     @Autowired
     PassKeyService passKeyService;
 
-    //----------------------------------- BUSCAR POR CREDENTIAL ID -----------------------------------
-
     @Override
     public CredentialRecord findByCredentialId(Bytes credentialId) {
 
@@ -39,8 +39,6 @@ public class PasskeyCredentialRepository implements UserCredentialRepository {
 
         return convertirARecord(dto);
     }
-
-    //----------------------------------- BUSCAR POR USER ID -----------------------------------------
 
     @Override
     public List<CredentialRecord> findByUserId(Bytes userId) {
@@ -60,24 +58,33 @@ public class PasskeyCredentialRepository implements UserCredentialRepository {
                 .collect(Collectors.toList());
     }
 
-    //----------------------------------- GUARDAR -----------------------------------------------------
-
     @Override
     public void save(CredentialRecord credentialRecord) {
 
-        PasskeyCredencialDTO dto = new PasskeyCredencialDTO();
+        String credentialId =
+                credentialRecord.getCredentialId().toBase64UrlString();
 
-        System.out.println(
-                "Credential ID original: " +
-                        credentialRecord.getCredentialId().toBase64UrlString()
-        );
+        PasskeyCredencialDTO existente =
+                passKeyService.obtenerCredencial(credentialId);
+
+        if (existente != null) {
+
+            PasskeySignCountDTO signCountDTO = new PasskeySignCountDTO();
+
+            signCountDTO.setCredentialId(credentialId);
+            signCountDTO.setSignatureCount(
+                    String.valueOf(credentialRecord.getSignatureCount())
+            );
+
+            passKeyService.actualizarSignCount(signCountDTO);
+
+            return;
+        }
+
+        PasskeyCredencialDTO dto = new PasskeyCredencialDTO();
 
         dto.setCredentialId(
                 credentialRecord.getCredentialId().toBase64UrlString()
-        );
-
-        System.out.println(
-                "Credential ID DTO: " + dto.getCredentialId()
         );
 
         dto.setWebauthnUserId(

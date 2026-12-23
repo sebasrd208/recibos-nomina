@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.HashMap;
 import com.example.mybatis.dto.UsuariosDTO;
 import org.springframework.stereotype.Service;
+import com.example.mybatis.dto.UsuarioSesionDTO;
 import com.example.mybatis.mappers.MapeoGeneral;
 import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.userdetails.User;
@@ -127,5 +128,23 @@ public class UsuariosService implements UserDetailsService {
         } catch (DataAccessException s) {
             throw new RuntimeException(s.getMostSpecificCause().getMessage());
         }
+    }
+
+    public UsuarioSesionDTO obtenerUsuarioSesion(String username) {
+
+        UsuariosDTO usuario = obtenerUsuario(username);
+
+        if (usuario == null) {
+            throw new UsernameNotFoundException("Usuario no encontrado");
+        }
+
+        UsuarioSesionDTO dto = new UsuarioSesionDTO();
+
+        dto.setIdUsuario(usuario.getIdUsuario());
+        dto.setUsuario(usuario.getUsuario());
+        dto.setNombreCompleto(usuario.getNombreCompleto());
+        dto.setRol(usuario.getRol());
+
+        return dto;
     }
 }

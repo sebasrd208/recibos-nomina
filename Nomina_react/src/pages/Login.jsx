@@ -1,19 +1,105 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { consultarPasskeyDisponible, autenticarConPasskey } from '../api/passkeyService';
+import { KeyRound, LogIn } from 'lucide-react';
 
 function Login() {
+  const [tienePasskey, setTienePasskey] = useState(false);
+  const [consultandoPasskey, setConsultandoPasskey] = useState(false);
   const [usuario, setUsuario] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [mostrarPassword, setMostrarPassword] = useState(false);
+
   const [mensaje, setMensaje] = useState(
     () => sessionStorage.getItem('logoutMessage') || ''
   );
+
   const [dots, setDots] = useState('');
+
+  const {
+    login: iniciarSesion,
+    loginWithPasskey
+  } = useAuth();
+
+  const navigate = useNavigate();
+
+  const probarAutenticacionPasskey = async () => {
+    setMensaje('');
+    setLoading(true);
+
+    try {
+      const respuesta = await autenticarConPasskey();
+
+      console.log('Respuesta de autenticación:', JSON.stringify(respuesta));
+
+      const autenticado =
+        respuesta === true ||
+        respuesta === 'true' ||
+        respuesta?.authenticated === true;
+
+      console.log('Autenticado:', autenticado);
+      console.log('Tipo recibido:', typeof respuesta);
+
+      if (autenticado) {
+        console.log('Recuperando sesión...');
+        const usuarioSesion = await loginWithPasskey();
+
+        console.log('Usuario recuperado:', usuarioSesion);
+
+        navigate('/inicio');
+      } else {
+        throw new Error('No se pudo autenticar con Passkey');
+      }
+
+    } catch (error) {
+      console.error('Error de autenticación Passkey:', error);
+      setMensaje('Error: ' + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let activo = true;
+    const nombreUsuario = usuario.trim();
+
+    if (!nombreUsuario) {
+      setTienePasskey(false);
+      setConsultandoPasskey(false);
+      return;
+    }
+
+    setConsultandoPasskey(true);
+
+    const timeout = setTimeout(async () => {
+      try {
+        const disponible = await consultarPasskeyDisponible(nombreUsuario);
+
+        if (activo) {
+          setTienePasskey(disponible);
+        }
+      } catch (error) {
+        if (activo) {
+          setTienePasskey(false);
+        }
+      } finally {
+        if (activo) {
+          setConsultandoPasskey(false);
+        }
+      }
+    }, 400);
+
+    return () => {
+      activo = false;
+      clearTimeout(timeout);
+    };
+  }, [usuario]);
 
   useEffect(() => {
     sessionStorage.removeItem('logoutMessage');
+
     if (!loading) {
       setDots('');
       return;
@@ -26,20 +112,16 @@ function Login() {
     return () => clearInterval(interval);
   }, [loading]);
 
-  const { login } = useAuth();
-  const navigate = useNavigate();
-
   const handleLogin = async (e) => {
     e.preventDefault();
     setMensaje('');
     setLoading(true);
 
     try {
-      await login(usuario, password);
+      await iniciarSesion(usuario, password);
       navigate('/inicio');
     } catch (err) {
       setMensaje('Error: ' + err.message);
-
       setUsuario('');
       setPassword('');
     } finally {
@@ -58,6 +140,7 @@ function Login() {
         </h1>
 
         <label className="block mb-2 font-medium">Usuario</label>
+
         <input
           type="text"
           value={usuario}
@@ -68,6 +151,7 @@ function Login() {
         />
 
         <label className="block mb-2 font-medium">Contraseña</label>
+
         <input
           type={mostrarPassword ? 'text' : 'password'}
           value={password}
@@ -97,13 +181,25 @@ function Login() {
           type="submit"
           disabled={loading}
           className="w-full bg-blue-600 text-white p-3 rounded-lg
-                     hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? 'Iniciando sesión'+dots : 'Iniciar sesión'}          
+                    hover:bg-blue-700 disabled:opacity-50
+                    flex items-center justify-center gap-2">
+          <LogIn size={20} />
+          {loading ? 'Iniciando sesión' + dots : 'Iniciar sesión'}
+        </button>
+
+        <button
+          type="button"
+          onClick={probarAutenticacionPasskey}
+          disabled={loading || !tienePasskey || consultandoPasskey}
+          className="w-full bg-green-600 text-white p-3 rounded-lg mt-3
+             hover:bg-green-700 disabled:opacity-50
+             flex items-center justify-center gap-2">
+          <KeyRound size={20} />
+          {loading ? 'Autenticando...' : 'Iniciar con llave de acceso'}
         </button>
         <br />
-        <div className="mt-6 flex flex-col items-center text-center">
 
+        <div className="mt-6 flex flex-col items-center text-center">
           <p className="text-gray-500 mb-0">
             ¿No tiene una cuenta?{' '}
             <a
@@ -124,7 +220,6 @@ function Login() {
               ¿Olvidaste tu contraseña?
             </a>
           </p>
-
         </div>
       </form>
     </div>

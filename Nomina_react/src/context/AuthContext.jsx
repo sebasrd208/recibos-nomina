@@ -35,6 +35,28 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const loginWithPasskey = async () => {
+        try {
+            const response = await authApi.obtenerSesion();
+
+            setUser(response);
+
+            localStorage.setItem('user', JSON.stringify(response));
+            localStorage.setItem('username', response.usuario);
+
+            // Passkey no necesita almacenar contraseña
+            localStorage.removeItem('password');
+
+            return response;
+
+        } catch (error) {
+            const mensaje =
+                error.response?.data || 'No se pudo recuperar la sesión Passkey';
+
+            throw new Error(mensaje);
+        }
+    };
+
     const logout = () => {
         localStorage.removeItem('user');
         localStorage.removeItem('username');
@@ -57,6 +79,7 @@ export const AuthProvider = ({ children }) => {
         username: user?.usuario || '',
         role: user?.rol || null,
         login,
+        loginWithPasskey,
         logout,
         isLoggedIn: !!user,
         isAdmin: user?.rol === 'ADMIN',

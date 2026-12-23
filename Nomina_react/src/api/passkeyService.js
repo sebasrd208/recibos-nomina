@@ -68,3 +68,80 @@ export const registrarCredencialPasskey = async (credencial) => {
 
     return respuesta.data;
 };
+
+export const consultarPasskeyDisponible = async (usuario) => {
+    const respuesta = await api.get('/usuarios/passkey/disponible', {
+        params: { usuario }
+    });
+
+    return respuesta.data.tienePasskey;
+};
+
+const bytesABase64Url = (valor) => {
+    const bytes = new Uint8Array(valor);
+    let binario = '';
+
+    bytes.forEach(byte => {
+        binario += String.fromCharCode(byte);
+    });
+
+    return btoa(binario)
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/g, '');
+};
+
+export const obtenerOpcionesAutenticacion = async () => {
+    const respuesta = await api.post('/webauthn/authenticate/options');
+
+    const opciones = respuesta.data;
+
+    opciones.challenge = base64UrlABytes(opciones.challenge);
+
+    opciones.allowCredentials = (opciones.allowCredentials || []).map(
+        credencial => ({
+            ...credencial,
+            id: base64UrlABytes(credencial.id)
+        })
+    );
+
+    return opciones;
+};
+
+export const autenticarConPasskey = async () => {
+    const opciones = await obtenerOpcionesAutenticacion();
+
+    const credencial = await navigator.credentials.get({
+        publicKey: opciones
+    });
+
+    if (!credencial) {
+        throw new Error('No se obtuvo ninguna credencial Passkey');
+    }
+
+    const datos = {
+        id: credencial.id,
+        rawId: bytesABase64Url(credencial.rawId),
+        response: {
+            authenticatorData: bytesABase64Url(
+                credencial.response.authenticatorData
+            ),
+            clientDataJSON: bytesABase64Url(
+                credencial.response.clientDataJSON
+            ),
+            signature: bytesABase64Url(
+                credencial.response.signature
+            ),
+            userHandle: credencial.response.userHandle
+                ? bytesABase64Url(credencial.response.userHandle)
+                : null
+        },
+        type: credencial.type,
+        clientExtensionResults: credencial.getClientExtensionResults(),
+        authenticatorAttachment: credencial.authenticatorAttachment
+    };
+
+    const respuesta = await api.post('/login/webauthn', datos);
+
+    return respuesta.data;
+};

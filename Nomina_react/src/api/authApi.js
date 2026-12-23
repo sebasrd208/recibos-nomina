@@ -6,7 +6,7 @@ const axiosConfig = crearAxios('https://192.168.1.72.nip.io:8090/usuarios');
 //const axiosConfig = crearAxios('http://localhost:8090/usuarios');
 
 export const authApi = {
-
+ 
     listarUsuarios: async () => {
         const response = await axiosConfig.get('');
         return response.data;
@@ -23,6 +23,11 @@ export const authApi = {
         const response = await axiosConfig.post('/login', null, {
             params: { usuario, password }
         });
+        return response.data;
+    },
+
+    obtenerSesion: async () => {
+        const response = await axiosConfig.get('/sesion');
         return response.data;
     },
 

@@ -1,10 +1,15 @@
 package com.example.mybatis.controller;
 
+import java.util.Map;
 import java.util.List;
 import com.example.mybatis.dto.UsuariosDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.example.mybatis.dto.UsuarioSesionDTO;
+import com.example.mybatis.service.PassKeyService;
 import com.example.mybatis.service.UsuariosService;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -23,6 +28,9 @@ public class UsuariosController {
 
     @Autowired
     UsuariosService service;
+
+    @Autowired
+    PassKeyService passKeyService;
 
     @PostMapping("/guardar")
     public ResponseEntity<?> guardar(@RequestBody UsuariosDTO dto) {
@@ -64,5 +72,27 @@ public class UsuariosController {
     public ResponseEntity<?> eliminar(@RequestParam String username) {
         service.borrarUsuario(username);
         return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Usuario eliminado de manera exitosa\"}");
+    }
+
+    @GetMapping("/passkey/disponible")
+    public ResponseEntity<?> passkeyDisponible(@RequestParam String usuario) {
+        boolean tienePasskey = passKeyService.tienePasskey(usuario);
+        return ResponseEntity.ok(Map.of("tienePasskey", tienePasskey));
+    }
+
+    @GetMapping("/sesion")
+    public ResponseEntity<?> obtenerSesion(Authentication authentication) {
+
+        if (authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication instanceof AnonymousAuthenticationToken) {
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        UsuarioSesionDTO usuario =
+                service.obtenerUsuarioSesion(authentication.getName());
+
+        return ResponseEntity.ok(usuario);
     }
 }

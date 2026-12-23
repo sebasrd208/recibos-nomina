@@ -17,7 +17,7 @@
     "@capacitor/filesystem": "^8.1.5",
     "@tailwindcss/vite": "^4.1.18",
     "axios": "^1.21.0",
-    "lucide-react": "^1.70.0",
+    "lucide-react": "^1.95.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.5",

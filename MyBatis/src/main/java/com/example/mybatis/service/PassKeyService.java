@@ -235,7 +235,16 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository {
         eliminarUsuario(dto);
     }
 
-    private byte[] convertirABytes(String valor) {
-        return valor == null ? null : HexFormat.of().parseHex(valor);
+    public boolean tienePasskey(String username) {
+        PasskeyUsuarioDTO usuario = obtenerUsuario(username);
+
+        if (usuario == null) {
+            return false;
+        }
+
+        List<PasskeyCredencialDTO> credenciales =
+                obtenerCredenciales(usuario.getWebauthnUserId());
+
+        return credenciales != null && !credenciales.isEmpty();
     }
 }
