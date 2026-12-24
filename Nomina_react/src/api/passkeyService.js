@@ -35,8 +35,7 @@ export const crearCredencialPasskey = async () => {
             ...credencial,
             id: base64UrlABytes(credencial.id)
         })
-    );
-    console.log('Credenciales excluidas: '+JSON.stringify(opciones.excludeCredentials, null, 4));
+    );    
 
     const credencial = await navigator.credentials.create({
         publicKey: opciones
@@ -77,6 +76,20 @@ export const consultarPasskeyDisponible = async (usuario) => {
     return respuesta.data.tienePasskey;
 };
 
+export const obtenerEstadoPasskey = async (username) => {
+    const respuesta = await api.get('/usuarios/passkey/estado', {
+        params: { username }
+    });
+
+    return respuesta.data;
+};
+
+export const actualizarEstadoPasskey = async (datos) => {
+    const respuesta = await api.put('/usuarios/passkey/estado', datos);
+
+    return respuesta.data;
+};
+
 const bytesABase64Url = (valor) => {
     const bytes = new Uint8Array(valor);
     let binario = '';
@@ -91,25 +104,35 @@ const bytesABase64Url = (valor) => {
         .replace(/=+$/g, '');
 };
 
-export const obtenerOpcionesAutenticacion = async () => {
-    const respuesta = await api.post('/webauthn/authenticate/options');
+export const obtenerOpcionesAutenticacion = async (username) => {
+    const respuesta = await api.post(
+        '/webauthn/authenticate/options-user',
+        { username }
+    );
 
     const opciones = respuesta.data;
+    opciones.userVerification = opciones.userVerification.value;
 
-    opciones.challenge = base64UrlABytes(opciones.challenge);
+    opciones.challenge = base64UrlABytes(
+        opciones.challenge.bytes
+    );
 
     opciones.allowCredentials = (opciones.allowCredentials || []).map(
         credencial => ({
             ...credencial,
-            id: base64UrlABytes(credencial.id)
+            id: base64UrlABytes(credencial.id.bytes),
+            type: credencial.type.value,
+            transports: credencial.transports?.map(t => t.value) || []
         })
     );
 
     return opciones;
 };
 
-export const autenticarConPasskey = async () => {
-    const opciones = await obtenerOpcionesAutenticacion();
+export const autenticarConPasskey = async (username) => {
+    localStorage.removeItem('username');
+    localStorage.removeItem('password');
+    const opciones = await obtenerOpcionesAutenticacion(username);
 
     const credencial = await navigator.credentials.get({
         publicKey: opciones

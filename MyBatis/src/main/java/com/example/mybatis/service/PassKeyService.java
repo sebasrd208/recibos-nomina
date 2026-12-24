@@ -5,13 +5,14 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.HexFormat;
 import org.jspecify.annotations.Nullable;
+import com.example.mybatis.dto.PasskeyDTO;
 import com.example.mybatis.dto.UsuariosDTO;
 import org.springframework.stereotype.Service;
 import com.example.mybatis.mappers.MapeoGeneral;
 import com.example.mybatis.dto.PasskeyUsuarioDTO;
 import com.example.mybatis.dto.PasskeyEliminarDTO;
-import com.example.mybatis.dto.PasskeySignCountDTO;
 import org.springframework.dao.DataAccessException;
+import com.example.mybatis.dto.PasskeySignCountDTO;
 import com.example.mybatis.dto.PasskeyCredencialDTO;
 import org.springframework.security.web.webauthn.api.Bytes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -247,4 +248,32 @@ public class PassKeyService implements PublicKeyCredentialUserEntityRepository {
 
         return credenciales != null && !credenciales.isEmpty();
     }
+
+    public PasskeyDTO obtenerPasskey(String username){
+        Map<String, Object> params = new HashMap<>();
+        params.put("PA_USERNAME", username);
+        mapeo.SP_GET_PASSKEY_ESTADO(params);
+
+        List<PasskeyDTO> passkeys = (List<PasskeyDTO>) params.get("rec_cursor");
+
+        return passkeys.get(0);
+    }
+
+    public void actualizarPasskey(PasskeyDTO dto) {
+        Map<String, Object> params = new HashMap<>();
+
+        params.put("PA_USERNAME", dto.getUsername());
+        String passkeyEnabled;
+
+        if (Boolean.parseBoolean(dto.getPasskeyEnabled())) {
+            passkeyEnabled = "1";
+        } else {
+            passkeyEnabled = "0";
+        }
+
+        params.put("PA_PASSKEY_ENABLED", passkeyEnabled);
+
+        mapeo.SP_UPD_PASSKEY_ENABLED(params);
+    }
+
 }

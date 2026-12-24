@@ -1,20 +1,28 @@
 package com.example.mybatis.config;
 
+import java.util.Set;
 import java.util.List;
 import org.springframework.http.HttpMethod;
+import com.example.mybatis.service.PassKeyService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.config.Customizer;
+
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfigurationSource;
+import com.example.mybatis.service.PasskeyCredentialRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.webauthn.api.PublicKeyCredentialRpEntity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.webauthn.management.WebAuthnRelyingPartyOperations;
+import org.springframework.security.web.webauthn.management.Webauthn4JRelyingPartyOperations;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.web.webauthn.authentication.HttpSessionPublicKeyCredentialRequestOptionsRepository;
 
 @Configuration
 @EnableWebSecurity
@@ -31,6 +39,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
             auth.requestMatchers("/usuarios/**").permitAll();
+            auth.requestMatchers(HttpMethod.POST, "/webauthn/authenticate/options-user").permitAll();
             auth.requestMatchers(HttpMethod.GET, "/companias/**", "/documentos/**", "/empleados/**", "/universal/**")
                     .hasAnyRole("USER", "ADMIN");
             auth.requestMatchers("/companias/**", "/documentos/**", "/empleados/**", "/envios-num/**", "/universal/**").hasRole("ADMIN");
@@ -62,7 +71,8 @@ public class SecurityConfig {
                 "https://localhost",
                 "http://localhost",
                 "http://192.168.1.70:5173",
-                "https://192.168.1.72.nip.io:5173"
+                "https://192.168.1.72.nip.io:5173",
+                "https://192.168.1.72.nip.io"
         ));
 
         configuration.setAllowedMethods(List.of(
@@ -76,6 +86,27 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", configuration);
 
         return source;
+    }
+
+    @Bean
+    public WebAuthnRelyingPartyOperations webAuthnRelyingPartyOperations(
+            PassKeyService passKeyService,
+            PasskeyCredentialRepository credentialRepository) {
+
+        return new Webauthn4JRelyingPartyOperations(
+                passKeyService,
+                credentialRepository,
+                PublicKeyCredentialRpEntity.builder()
+                        .id("192.168.1.72.nip.io")
+                        .name("Sistema de Nómina")
+                        .build(),
+                Set.of("https://192.168.1.72.nip.io:5173")
+        );
+    }
+
+    @Bean
+    public HttpSessionPublicKeyCredentialRequestOptionsRepository publicKeyCredentialRequestOptionsRepository() {
+        return new HttpSessionPublicKeyCredentialRequestOptionsRepository();
     }
 
     @Bean

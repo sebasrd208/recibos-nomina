@@ -1,19 +1,18 @@
 package com.example.mybatis.controller;
 
-import com.example.mybatis.service.PasskeyCredentialRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.Map;
+import java.util.List;
+import java.util.HexFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.web.webauthn.api.AuthenticatorTransport;
-import org.springframework.security.web.webauthn.api.Bytes;
-import org.springframework.security.web.webauthn.api.CredentialRecord;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.security.web.webauthn.api.Bytes;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.HexFormat;
-import java.util.List;
-import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.example.mybatis.service.PasskeyCredentialRepository;
+import org.springframework.security.web.webauthn.api.CredentialRecord;
+import org.springframework.security.web.webauthn.api.AuthenticatorTransport;
 
 @RestController
 @RequestMapping("/test/passkey")

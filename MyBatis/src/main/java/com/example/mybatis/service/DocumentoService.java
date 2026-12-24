@@ -93,10 +93,6 @@ public class DocumentoService {
         params.put("PA_DOCUMENT", dto.getDocumento());
         params.put("PA_STATUS", dto.getStatus());
 
-        try {
-            mapeo.SP_UPDTDOCUMENTOS(params);
-        } catch (DataAccessException s) {
-            throw new RuntimeException(s.getMostSpecificCause().getMessage());
-        }
+        mapeo.SP_UPDTDOCUMENTOS(params);
     }
 }

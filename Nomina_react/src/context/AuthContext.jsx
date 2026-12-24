@@ -37,15 +37,16 @@ export const AuthProvider = ({ children }) => {
 
     const loginWithPasskey = async () => {
         try {
+            // Evitar que se envíen credenciales Basic anteriores.
+            localStorage.removeItem('username');
+            localStorage.removeItem('password');
+
             const response = await authApi.obtenerSesion();
 
             setUser(response);
 
             localStorage.setItem('user', JSON.stringify(response));
             localStorage.setItem('username', response.usuario);
-
-            // Passkey no necesita almacenar contraseña
-            localStorage.removeItem('password');
 
             return response;
 

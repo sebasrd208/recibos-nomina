@@ -10,7 +10,6 @@ import ListarDocumentos from './pages/ListarDocumentos';
 import ListarEmpleados from './pages/ListarEmpleados';
 import ListarCompanias from './pages/ListarCompanias';
 import ListarUsuarios from './pages/ListarUsuarios';
-import ProbarPasskey from './pages/ProbarPasskey';
 import ActualizarPassword from './pages/ActualizarPassword';
 import EditarDocumentos from './pages/EditarDocumentos';
 import EditarEmpleados from './pages/EditarEmpleados';
@@ -29,8 +28,7 @@ function App() {
       </Route>
       {/* Rutas protegidas */}
       <Route element={<ProtectedRoute />}>
-        <Route element={<MainLayout />}>
-          <Route path="probar-passkey" element={<ProbarPasskey />} />
+        <Route element={<MainLayout />}>          
           {/* Pantalla principal provisional */}
           <Route
             path="listar-companias"

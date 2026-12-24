@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Wallet,
@@ -9,11 +9,19 @@ import {
   ChevronDown,
   LogOut,
   KeyRound,
+  Fingerprint,
   UserPlus,
   Menu,
   X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import {
+  consultarPasskeyDisponible,
+  crearCredencialPasskey,
+  registrarCredencialPasskey,
+  obtenerEstadoPasskey,
+  actualizarEstadoPasskey
+} from '../api/passkeyService';
 import Swal from 'sweetalert2';
 
 function Navbar() {
@@ -27,10 +35,37 @@ function Navbar() {
   } = useAuth();
 
   const navigate = useNavigate();
-
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [perfilAbierto, setPerfilAbierto] = useState(false);
+  const [tienePasskey, setTienePasskey] = useState(false);
+  const [passkeyEnabled, setPasskeyEnabled] = useState(false);
+  const [actualizandoPasskey, setActualizandoPasskey] = useState(false);
+  const [consultandoPasskey, setConsultandoPasskey] = useState(true);
+  const [registrandoPasskey, setRegistrandoPasskey] = useState(false);
 
+  useEffect(() => {
+    const verificarPasskey = async () => {
+      try {
+        setConsultandoPasskey(true);
+
+        const disponible = await consultarPasskeyDisponible(username);
+        setTienePasskey(disponible);
+
+        const estado = await obtenerEstadoPasskey(username);
+        setPasskeyEnabled(estado.passkeyEnabled === '1');
+
+      } catch (error) {
+        console.error('Error al consultar Passkey:', error);
+        setTienePasskey(false);
+      } finally {
+        setConsultandoPasskey(false);
+      }
+    };
+
+    if (isLoggedIn && username) {
+      verificarPasskey();
+    }
+  }, [isLoggedIn, username]);
   if (!isLoggedIn) return null;
 
   // Opciones principales de navegación
@@ -110,6 +145,81 @@ function Navbar() {
     }
   };
 
+  const registrarPasskey = async () => {
+    try {
+      setRegistrandoPasskey(true);
+
+      // 1. Crear la credencial
+      const credencial = await crearCredencialPasskey();
+
+      // 2. Convertir la credencial a JSON
+      const credencialJSON = JSON.parse(
+        JSON.stringify(credencial)
+      );
+
+      // 3. Registrar la credencial en Spring Security
+      await registrarCredencialPasskey(credencialJSON);
+
+      setTienePasskey(true);
+
+      await Swal.fire({
+        title: 'Passkey registrada',
+        text: 'Tu llave de acceso se registró correctamente.',
+        icon: 'success'
+      });
+
+    } catch (error) {
+      console.error(
+        'Error durante el registro:',
+        error.response?.data || error.message || error
+      );
+
+      Swal.fire({
+        title: 'Error al registrar',
+        text: error.message || 'No se pudo registrar la Passkey.',
+        icon: 'error'
+      });
+
+    } finally {
+      setRegistrandoPasskey(false);
+    }
+  };
+
+  const cambiarEstadoPasskey = async () => {
+    try {
+      setActualizandoPasskey(true);
+
+      const nuevoEstado = !passkeyEnabled;
+
+      await actualizarEstadoPasskey({
+        username,
+        passkeyEnabled: String(nuevoEstado)
+      });
+
+      setPasskeyEnabled(nuevoEstado);
+
+      Swal.fire({
+        icon: 'success',
+        title: nuevoEstado ? 'Passkey habilitada' : 'Passkey deshabilitada',
+        text: nuevoEstado
+          ? 'Ya puedes iniciar sesión con tu llave de acceso.'
+          : 'El inicio de sesión con Passkey ha sido deshabilitado.'
+      });
+
+    } catch (error) {
+      console.error('Error al actualizar el estado de Passkey:', error);
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No fue posible actualizar el estado de tu llave de acceso.'
+      });
+
+    } finally {
+      setActualizandoPasskey(false);
+    }
+  };
+
   // Estilos de enlaces de escritorio
   const claseEnlace = ({ isActive }) =>
     `flex items-center gap-2 px-3 py-3 rounded-xl transition-all duration-200 ${isActive
@@ -119,10 +229,7 @@ function Navbar() {
 
   return (
     <>
-      {/* ================================================== */}
       {/* DISEÑO DE ESCRITORIO */}
-      {/* ================================================== */}
-
       <nav className="hidden md:block [@media(orientation:landscape)_and_(pointer:coarse)_and_(max-height:600px)]:!hidden sticky top-0 z-50 w-full bg-gray-900 shadow-lg border-b border-gray-800">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="min-h-[76px] flex items-center justify-between gap-4">
@@ -206,6 +313,49 @@ function Navbar() {
                     <p className="text-gray-500 text-xs mt-1">
                       {getRoleName()}
                     </p>
+                  </div>
+
+                  <div className="px-4 py-3 border-b border-gray-100">
+                    <div className="flex items-center gap-3">
+                      <Fingerprint size={20} className="text-blue-600" />
+
+                      <div className="flex-1">
+                        <p className="text-gray-900 text-sm font-medium">
+                          Llave de acceso
+                        </p>
+
+                        <p className="text-gray-500 text-xs">
+                          {consultandoPasskey
+                            ? 'Consultando...'
+                            : !tienePasskey
+                              ? 'Registra tu Passkey'
+                              : passkeyEnabled
+                                ? 'Passkey habilitada'
+                                : 'Passkey desactivada'}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (registrandoPasskey || actualizandoPasskey || consultandoPasskey) return;
+
+                          if (!tienePasskey) {
+                            registrarPasskey();
+                          } else {
+                            cambiarEstadoPasskey();
+                          }
+                        }}
+                        disabled={consultandoPasskey || registrandoPasskey || actualizandoPasskey}
+                        className={`relative w-11 h-6 rounded-full transition-colors ${passkeyEnabled ? 'bg-green-500' : 'bg-gray-600'}
+                         disabled:opacity-70`}
+                        aria-label="Registrar Passkey"
+                      >
+                        <span
+                          className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${passkeyEnabled ? 'translate-x-5' : 'translate-x-0'}`}
+                        />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="p-2">
@@ -378,6 +528,49 @@ function Navbar() {
           </div>
         </div>
 
+        <div className="px-4 py-3 border-b border-gray-800">
+          <div className="flex items-center gap-3">
+            <Fingerprint size={21} className="text-blue-400" />
+
+            <div className="flex-1">
+              <p className="text-white text-sm font-medium">
+                Llave de acceso
+              </p>
+
+              <p className="text-gray-400 text-xs">
+                {consultandoPasskey
+                  ? 'Consultando...'
+                  : !tienePasskey
+                    ? 'Registra tu Passkey'
+                    : passkeyEnabled
+                      ? 'Passkey habilitada'
+                      : 'Passkey desactivada'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (registrandoPasskey || actualizandoPasskey || consultandoPasskey) return;
+
+                if (!tienePasskey) {
+                  registrarPasskey();
+                } else {
+                  cambiarEstadoPasskey();
+                }
+              }}
+              disabled={consultandoPasskey || registrandoPasskey || actualizandoPasskey}
+              className={`relative w-11 h-6 rounded-full transition-colors ${passkeyEnabled ? 'bg-green-500' : 'bg-gray-600'}
+               disabled:opacity-70`}
+              aria-label="Registrar Passkey"
+            >
+              <span
+                className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${passkeyEnabled ? 'translate-x-5' : 'translate-x-0'}`}
+              />
+            </button>
+          </div>
+        </div>
+
         {/* OPCIONES DEL USUARIO */}
         <div className="flex-1 p-4">
           <div className="flex flex-col gap-2">
@@ -523,6 +716,49 @@ function Navbar() {
                 {getRoleName()}
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="px-4 py-3 border-b border-gray-800">
+          <div className="flex items-center gap-3">
+            <Fingerprint size={21} className="text-blue-400" />
+
+            <div className="flex-1">
+              <p className="text-white text-sm font-medium">
+                Llave de acceso
+              </p>
+
+              <p className="text-gray-400 text-xs">
+                {consultandoPasskey
+                  ? 'Consultando...'
+                  : !tienePasskey
+                    ? 'Registra tu Passkey'
+                    : passkeyEnabled
+                      ? 'Passkey habilitada'
+                      : 'Passkey desactivada'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (registrandoPasskey || actualizandoPasskey || consultandoPasskey) return;
+
+                if (!tienePasskey) {
+                  registrarPasskey();
+                } else {
+                  cambiarEstadoPasskey();
+                }
+              }}
+              disabled={consultandoPasskey || registrandoPasskey || actualizandoPasskey}
+              className={`relative w-11 h-6 rounded-full transition-colors ${passkeyEnabled ? 'bg-green-500' : 'bg-gray-600'}
+               disabled:opacity-70`}
+              aria-label="Registrar Passkey"
+            >
+              <span
+                className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${passkeyEnabled ? 'translate-x-5' : 'translate-x-0'}`}
+              />
+            </button>
           </div>
         </div>
 

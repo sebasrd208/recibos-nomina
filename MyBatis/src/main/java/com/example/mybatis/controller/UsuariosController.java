@@ -2,13 +2,13 @@ package com.example.mybatis.controller;
 
 import java.util.Map;
 import java.util.List;
+import com.example.mybatis.dto.PasskeyDTO;
 import com.example.mybatis.dto.UsuariosDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import com.example.mybatis.dto.UsuarioSesionDTO;
 import com.example.mybatis.service.PassKeyService;
 import com.example.mybatis.service.UsuariosService;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 
 @RestController
 @RequestMapping("/usuarios")
@@ -35,19 +36,19 @@ public class UsuariosController {
     @PostMapping("/guardar")
     public ResponseEntity<?> guardar(@RequestBody UsuariosDTO dto) {
         service.insertarUsuarios(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Registro exitoso\"}");
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("mensaje", "Registro exitoso"));
     }
 
     @PutMapping("/editar")
     public ResponseEntity<?> editar(@RequestBody UsuariosDTO dto) {
         service.actualizarUsuarios(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Actualización exitosa\"}");
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("mensaje", "Actualización exitosa"));
     }
 
     @PutMapping("/actualizar-password")
     public ResponseEntity<?> actualizarPassword(@RequestParam String username, @RequestParam String password){
         service.actualizarPassword(username, password);
-        return ResponseEntity.status(HttpStatus.OK).body("{\"Mensaje\":\"Se actualizó la contraseña del usuario "+username+"\"}");
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of("mensaje", "Se actualizó la contraseña del usuario "+username));
     }
 
     @GetMapping("/username")
@@ -71,7 +72,7 @@ public class UsuariosController {
     @DeleteMapping("/eliminar")
     public ResponseEntity<?> eliminar(@RequestParam String username) {
         service.borrarUsuario(username);
-        return ResponseEntity.status(HttpStatus.CREATED).body("{\"Mensaje\":\"Usuario eliminado de manera exitosa\"}");
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("mensaje", "Usuario eliminado de manera exitosa"));
     }
 
     @GetMapping("/passkey/disponible")
@@ -94,5 +95,17 @@ public class UsuariosController {
                 service.obtenerUsuarioSesion(authentication.getName());
 
         return ResponseEntity.ok(usuario);
+    }
+
+    @GetMapping("/passkey/estado")
+    public ResponseEntity<?> buscarEstado(@RequestParam String username){
+        PasskeyDTO passkey = passKeyService.obtenerPasskey(username);
+        return ResponseEntity.status(HttpStatus.OK).body(passkey);
+    }
+
+    @PutMapping("/passkey/estado")
+    public ResponseEntity<?> actualizarEstado(@RequestBody PasskeyDTO dto){
+        passKeyService.actualizarPasskey(dto);
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of("mensaje", "Se actualizó el passkey del usuario "+dto.getUsername()));
     }
 }

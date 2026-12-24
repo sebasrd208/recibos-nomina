@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { consultarPasskeyDisponible, autenticarConPasskey } from '../api/passkeyService';
+import { consultarPasskeyDisponible, autenticarConPasskey, obtenerEstadoPasskey } from '../api/passkeyService';
 import { KeyRound, LogIn } from 'lucide-react';
 
 function Login() {
+  
   const [tienePasskey, setTienePasskey] = useState(false);
+  const [passkeyEnabled, setPasskeyEnabled] = useState(false);
   const [consultandoPasskey, setConsultandoPasskey] = useState(false);
   const [usuario, setUsuario] = useState('');
   const [password, setPassword] = useState('');
@@ -30,24 +32,15 @@ function Login() {
     setLoading(true);
 
     try {
-      const respuesta = await autenticarConPasskey();
-
-      console.log('Respuesta de autenticación:', JSON.stringify(respuesta));
+      const respuesta = await autenticarConPasskey(usuario.trim());
 
       const autenticado =
         respuesta === true ||
         respuesta === 'true' ||
         respuesta?.authenticated === true;
 
-      console.log('Autenticado:', autenticado);
-      console.log('Tipo recibido:', typeof respuesta);
-
       if (autenticado) {
-        console.log('Recuperando sesión...');
-        const usuarioSesion = await loginWithPasskey();
-
-        console.log('Usuario recuperado:', usuarioSesion);
-
+        await loginWithPasskey();
         navigate('/inicio');
       } else {
         throw new Error('No se pudo autenticar con Passkey');
@@ -76,13 +69,16 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         const disponible = await consultarPasskeyDisponible(nombreUsuario);
+        const estado = await obtenerEstadoPasskey(nombreUsuario);
 
         if (activo) {
           setTienePasskey(disponible);
+          setPasskeyEnabled(Number(estado.passkeyEnabled) === 1)
         }
       } catch (error) {
         if (activo) {
           setTienePasskey(false);
+          setPasskeyEnabled(false);
         }
       } finally {
         if (activo) {
@@ -190,12 +186,17 @@ function Login() {
         <button
           type="button"
           onClick={probarAutenticacionPasskey}
-          disabled={loading || !tienePasskey || consultandoPasskey}
+          disabled={loading || !tienePasskey || consultandoPasskey || !passkeyEnabled}
           className="w-full bg-green-600 text-white p-3 rounded-lg mt-3
              hover:bg-green-700 disabled:opacity-50
              flex items-center justify-center gap-2">
           <KeyRound size={20} />
-          {loading ? 'Autenticando...' : 'Iniciar con llave de acceso'}
+          {loading
+            ? 'Autenticando'+dots 
+            : usuario.trim() && !passkeyEnabled
+              ? 'Llave desactivada'
+              : 'Iniciar con llave de acceso'}
+
         </button>
         <br />
 

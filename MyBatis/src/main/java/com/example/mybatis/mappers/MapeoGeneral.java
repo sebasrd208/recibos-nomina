@@ -1,9 +1,15 @@
 package com.example.mybatis.mappers;
 
 import java.util.Map;
-
-import com.example.mybatis.config.HexBlobTypeHandler;
-import com.example.mybatis.dto.*;
+import org.apache.ibatis.type.JdbcType;
+import com.example.mybatis.dto.EmpleadoDTO;
+import com.example.mybatis.dto.CompaniaDTO;
+import com.example.mybatis.dto.DocumentoDTO;
+import com.example.mybatis.dto.PasskeyDTO;
+import com.example.mybatis.dto.UsuariosDTO;
+import com.example.mybatis.dto.SueldoNetoDTO;
+import com.example.mybatis.dto.PasskeyUsuarioDTO;
+import com.example.mybatis.dto.PasskeyCredencialDTO;
 import org.apache.ibatis.annotations.Result;
 import org.apache.ibatis.annotations.Results;
 import org.apache.ibatis.annotations.Select;
@@ -12,7 +18,8 @@ import org.apache.ibatis.annotations.Options;
 import com.example.mybatis.values.GeneralValue;
 import org.apache.ibatis.mapping.StatementType;
 import org.apache.ibatis.annotations.ResultType;
-import org.apache.ibatis.type.JdbcType;
+import com.example.mybatis.config.HexBlobTypeHandler;
+
 
 @Mapper
 public interface MapeoGeneral {
@@ -33,7 +40,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETEMPLEADOS)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(EmpleadoDTO.class)
-    public void SP_GETEMPLEADOS(Map<String, Object> params);
+    void SP_GETEMPLEADOS(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETEMPLEADO",
@@ -50,15 +57,15 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETEMPLEADO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(EmpleadoDTO.class)
-    public void SP_GETEMPLEADO(Map<String, Object> params);
+    void SP_GETEMPLEADO(Map<String, Object> params);
 
     @Select(GeneralValue.SP_INSERT_EMPLEADOS)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_INSERT_EMPLEADOS(Map<String, Object> params);
+    void SP_INSERT_EMPLEADOS(Map<String, Object> params);
 
     @Select(GeneralValue.SP_UPDATE_EMPLEADO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UPDATE_EMPLEADO(Map<String, Object> params);
+    void SP_UPDATE_EMPLEADO(Map<String, Object> params);
     //COMPAÑIA
     
     @Results(
@@ -79,11 +86,11 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETCOMPANIA)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(CompaniaDTO.class)
-    public void SP_GETCOMPANIA(Map<String, Object> params);
+    void SP_GETCOMPANIA(Map<String, Object> params);
 
     @Select(GeneralValue.SP_SETCOMPANIA)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_SETCOMPANIA(Map<String, Object> params);
+    void SP_SETCOMPANIA(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETNUMEMPLEADO",
@@ -101,7 +108,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETNUMEMPLEADO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(CompaniaDTO.class)
-    public void SP_GETNUMEMPLEADO(Map<String, Object> params);
+    void SP_GETNUMEMPLEADO(Map<String, Object> params);
 
     //DOCUMENTO
     
@@ -120,7 +127,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETDOCUMENTOS)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GETDOCUMENTOS(Map<String, Object> params);
+    void SP_GETDOCUMENTOS(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GET_STATUS_EMPLEADO",
@@ -137,7 +144,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GET_STATUS_EMPLEADO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GET_STATUS_EMPLEADO(Map<String, Object> params);
+    void SP_GET_STATUS_EMPLEADO(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETSTATUS",
@@ -154,7 +161,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETSTATUS)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GETSTATUS(Map<String, Object> params);
+    void SP_GETSTATUS(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETSTATUS_UNO",
@@ -170,7 +177,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETSTATUS_UNO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GETSTATUS_UNO(Map<String, Object> params);
+    void SP_GETSTATUS_UNO(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETSTATUS_DOS",
@@ -186,15 +193,15 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETSTATUS_DOS)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GETSTATUS_DOS(Map<String, Object> params);
+    void SP_GETSTATUS_DOS(Map<String, Object> params);
 
     @Select(GeneralValue.SP_SETDOCUMENTOS)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_SETDOCUMENTOS(Map<String, Object> params);
+    void SP_SETDOCUMENTOS(Map<String, Object> params);
     
     @Select(GeneralValue.SP_UPDTDOCUMENTOS)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UPDTDOCUMENTOS(Map<String, Object> params);
+    void SP_UPDTDOCUMENTOS(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETDOCUMENTO",
@@ -211,7 +218,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETDOCUMENTO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(DocumentoDTO.class)
-    public void SP_GETDOCUMENTO(Map<String, Object> params);
+    void SP_GETDOCUMENTO(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETUSUARIO",
@@ -226,7 +233,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETUSUARIO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(UsuariosDTO.class)
-    public void SP_GETUSUARIO(Map<String, Object> params);
+    void SP_GETUSUARIO(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETUSUARIOS",
@@ -241,31 +248,31 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETUSUARIOS)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(UsuariosDTO.class)
-    public void SP_GETUSUARIOS(Map<String, Object> params);
+    void SP_GETUSUARIOS(Map<String, Object> params);
 
     @Select(GeneralValue.SP_SETUSUARIO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_SETUSUARIO(Map<String, Object> params);
+    void SP_SETUSUARIO(Map<String, Object> params);
 
     @Select(GeneralValue.SP_UPDTPASSWORD)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UPDTPASSWORD(Map<String, Object> params);
+    void SP_UPDTPASSWORD(Map<String, Object> params);
 
     @Select(GeneralValue.SP_UPTUSUARIO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UPTUSUARIO(Map<String, Object> params);
+    void SP_UPTUSUARIO(Map<String, Object> params);
 
     @Select(GeneralValue.SP_DELUSUARIO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_DELUSUARIO(Map<String, Object> params);
+    void SP_DELUSUARIO(Map<String, Object> params);
 
     @Select(GeneralValue.SP_UNIVERSAL)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UNIVERSAL(Map<String, Object> params);
+    void SP_UNIVERSAL(Map<String, Object> params);
 
     @Select(GeneralValue.SP_BORRADO_UNIVERSAL)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_BORRADO_UNIVERSAL(Map<String, Object> params);
+    void SP_BORRADO_UNIVERSAL(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GETNOMINA",
@@ -288,7 +295,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GETNOMINA)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(SueldoNetoDTO.class)
-    public void SP_GETNOMINA(Map<String, Object> params);
+    void SP_GETNOMINA(Map<String, Object> params);
 
 
     //-----------------------------------------PASSKEY------------------------------------------------
@@ -307,7 +314,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GET_PASSKEY_USUARIO)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(PasskeyUsuarioDTO.class)
-    public void SP_GET_PASSKEY_USUARIO(Map<String, Object> params);
+    void SP_GET_PASSKEY_USUARIO(Map<String, Object> params);
 
 
     @Results(
@@ -324,12 +331,12 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GET_PASSKEY_USUARIO_ID)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(PasskeyUsuarioDTO.class)
-    public void SP_GET_PASSKEY_USUARIO_ID(Map<String, Object> params);
+    void SP_GET_PASSKEY_USUARIO_ID(Map<String, Object> params);
 
 
     @Select(GeneralValue.SP_SET_PASSKEY_USUARIO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_SET_PASSKEY_USUARIO(Map<String, Object> params);
+    void SP_SET_PASSKEY_USUARIO(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GET_PASSKEY_CREDENCIAL",
@@ -351,7 +358,7 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIAL)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(PasskeyCredencialDTO.class)
-    public void SP_GET_PASSKEY_CREDENCIAL(Map<String, Object> params);
+    void SP_GET_PASSKEY_CREDENCIAL(Map<String, Object> params);
 
     @Results(
             id = "r_SP_GET_PASSKEY_CREDENCIALES",
@@ -373,22 +380,37 @@ public interface MapeoGeneral {
     @Select(GeneralValue.SP_GET_PASSKEY_CREDENCIALES)
     @Options(statementType = StatementType.CALLABLE)
     @ResultType(PasskeyCredencialDTO.class)
-    public void SP_GET_PASSKEY_CREDENCIALES(Map<String, Object> params);
+    void SP_GET_PASSKEY_CREDENCIALES(Map<String, Object> params);
 
     @Select(GeneralValue.SP_SET_PASSKEY_CREDENCIAL)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_SET_PASSKEY_CREDENCIAL(Map<String, Object> params);
+    void SP_SET_PASSKEY_CREDENCIAL(Map<String, Object> params);
 
     @Select(GeneralValue.SP_UPD_PASSKEY_SIGN_COUNT)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_UPD_PASSKEY_SIGN_COUNT(Map<String, Object> params);
+    void SP_UPD_PASSKEY_SIGN_COUNT(Map<String, Object> params);
 
     @Select(GeneralValue.SP_DEL_PASSKEY_CREDENCIAL)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_DEL_PASSKEY_CREDENCIAL(Map<String, Object> params);
+    void SP_DEL_PASSKEY_CREDENCIAL(Map<String, Object> params);
 
     @Select(GeneralValue.SP_DEL_PASSKEY_USUARIO)
     @Options(statementType = StatementType.CALLABLE)
-    public void SP_DEL_PASSKEY_USUARIO(Map<String, Object> params);
+    void SP_DEL_PASSKEY_USUARIO(Map<String, Object> params);
 
+    @Results(
+            id = "r_SP_GET_PASSKEY_ESTADO",
+            value = {
+                    @Result(property = "username", column = "USERNAME"),
+                    @Result(property = "passkeyEnabled", column = "PASSKEY_ENABLED"),
+            }
+    )
+    @Select(GeneralValue.SP_GET_PASSKEY_ESTADO)
+    @Options(statementType = StatementType.CALLABLE)
+    @ResultType(PasskeyDTO.class)
+    void SP_GET_PASSKEY_ESTADO(Map<String, Object> params);
+
+    @Select(GeneralValue.SP_UPD_PASSKEY_ENABLED)
+    @Options(statementType = StatementType.CALLABLE)
+    void SP_UPD_PASSKEY_ENABLED(Map<String, Object> params);
 }

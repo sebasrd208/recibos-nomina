@@ -246,4 +246,18 @@ public class GeneralValue {
             + ")"
             + "}";
 
+    public static final String SP_GET_PASSKEY_ESTADO
+            = "{ call PA_USUARIO_PASSKEY.SP_GET_PASSKEY_ESTADO ("
+            + "  #{PA_USERNAME, mode=IN, jdbcType=VARCHAR},"
+            + "  #{rec_cursor,  mode=OUT, jdbcType=CURSOR, javaType=ResultSet, resultMap=r_SP_GET_PASSKEY_ESTADO}"
+            + ")"
+            + "}";
+
+    public static final String SP_UPD_PASSKEY_ENABLED
+            = "{ call PA_USUARIO_PASSKEY.SP_UPD_PASSKEY_ENABLED ("
+            + "  #{PA_USERNAME,  mode=IN, jdbcType=VARCHAR},"
+            + "  #{PA_PASSKEY_ENABLED, mode=IN, jdbcType=VARCHAR}"
+            + ")"
+            + "}";
+
 }
