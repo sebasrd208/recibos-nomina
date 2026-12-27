@@ -1,388 +1,254 @@
 # Nómina Backoffice
 
-Sistema de gestión de nómina desarrollado con Java, Spring Boot, Oracle Database y React. Permite administrar usuarios, consultar información de nómina, generar recibos en PDF, gestionar documentos y automatizar el envío de comprobantes por correo electrónico. También cuenta con una aplicación móvil Android integrada mediante Capacitor.
-
-El proyecto evolucionó desde una implementación inicial con Angular hasta una arquitectura basada en React, conservando el backend empresarial y la lógica de negocio implementada mediante procedimientos almacenados de Oracle.
-
----
+Sistema de gestión de nómina desarrollado para administrar información de empleados, consultar recibos, generar documentos PDF y realizar envíos de comprobantes por correo electrónico. El proyecto evolucionó de una aplicación Angular a una arquitectura con React en el frontend y Spring Boot en el backend, utilizando Oracle Database como motor de persistencia.
 
 ## 1. Objetivo del proyecto
 
-Desarrollar un sistema de nómina que integre:
+Desarrollar un sistema de nómina que permita centralizar la administración de información de empleados y sus recibos, automatizar procesos y ofrecer acceso desde una aplicación web y dispositivos Android.
 
-- Administración de usuarios y control de acceso.
-- Consulta y gestión de información de nómina.
-- Generación y visualización de recibos en PDF.
-- Almacenamiento de documentos en Oracle Database.
-- Envío individual y masivo de recibos por correo electrónico.
-- Automatización de procesos mediante Spring Batch.
-- Acceso desde computadoras y dispositivos Android.
-- Autenticación tradicional y autenticación mediante Passkeys.
+El proyecto también funciona como entorno de aprendizaje e implementación de tecnologías utilizadas en sistemas empresariales, incluyendo:
 
-El objetivo también ha sido aplicar tecnologías y prácticas utilizadas en entornos empresariales, manteniendo separadas las responsabilidades del frontend, backend y base de datos.
+- Desarrollo de APIs REST.
+- Integración entre frontend y backend.
+- Persistencia mediante Oracle Database.
+- Procedimientos almacenados y paquetes PL/SQL.
+- Generación y distribución de documentos PDF.
+- Procesamiento de tareas por lotes.
+- Autenticación mediante contraseñas y Passkeys.
+- Desarrollo de aplicaciones móviles.
 
-## 2. Arquitectura general
-
-El sistema utiliza una arquitectura distribuida en tres componentes principales:
-
-```text
-                  NÓMINA BACKOFFICE
-                         |
-             +-----------+-----------+
-             |                       |
-         FRONTEND                 ANDROID
-             |                       |
-          React                  Capacitor
-          Vite                   Android
-             |                       |
-             +-----------+-----------+
-                         |
-                     REST API
-                         |
-                   SPRING BOOT
-                         |
-          +--------------+--------------+
-          |              |              |
-      Security        Services        Batch
-          |              |              |
-          +--------------+--------------+
-                         |
-                       MyBatis
-                         |
-                   ORACLE DATABASE
-                         |
-                  Paquetes PL/SQL
-                         |
-                Procedimientos almacenados
-```
-
-### Frontend
-
-La interfaz se encarga de la interacción con el usuario, navegación, formularios, consulta de información y consumo de servicios REST.
+## 2. Tecnologías utilizadas
 
 ### Backend
 
-Spring Boot concentra las reglas de negocio, autenticación, autorización, generación de documentos, procesamiento de nómina y comunicación con Oracle.
-
-### Base de datos
-
-Oracle XE almacena la información del sistema. La lógica de negocio y las operaciones de acceso a datos se apoyan en paquetes PL/SQL y procedimientos almacenados.
-
-## 3. Tecnologías utilizadas
-
-### Backend
-
-| Tecnología | Utilización |
-|---|---|
-| Java 21 | Lenguaje principal del backend. |
-| Spring Boot 4.0.2 | Framework principal. |
-| Spring Framework | Inyección de dependencias y estructura de la aplicación. |
-| Spring Security | Autenticación y autorización. |
-| Spring Batch | Procesamiento de tareas y envíos programados. |
-| Spring Mail | Integración con el servicio de correo electrónico. |
-| MyBatis 4.0.1 | Comunicación entre Java y Oracle. |
-| OpenPDF 2.0.3 | Generación de documentos PDF. |
-| JUnit 5 | Pruebas unitarias. |
-| Mockito | Simulación de dependencias durante las pruebas. |
+- Java 21.
+- Spring Boot 4.0.2.
+- Spring Security.
+- Spring Batch.
+- Spring Mail.
+- MyBatis 4.0.1.
+- OpenPDF 2.0.3.
+- JUnit 5.
+- Mockito.
+- Maven.
 
 ### Frontend
 
-| Tecnología | Utilización |
-|---|---|
-| React | Construcción de la interfaz. |
-| JavaScript | Lógica de interacción. |
-| Vite | Servidor de desarrollo y compilación. |
-| React Router | Navegación entre vistas. |
-| Axios | Consumo de servicios REST. |
-| Tailwind CSS | Diseño y estilos responsivos. |
+- React.
+- JavaScript.
+- Vite.
+- React Router.
+- Axios.
+- Tailwind CSS.
 
 ### Base de datos
 
 - Oracle Database XE.
 - SQL.
 - PL/SQL.
-- Paquetes de base de datos.
-- Procedimientos almacenados.
+- Paquetes y procedimientos almacenados.
 - Cursores `SYS_REFCURSOR`.
-- Almacenamiento de documentos mediante BLOB.
+- Almacenamiento de documentos mediante campos BLOB.
 
 ### Aplicación móvil
 
 - Capacitor.
 - Android.
-- Integración con los servicios REST del backend.
-- Configuración de permisos de red.
+- Integración de la aplicación con el backend mediante conexión de red.
 - Protección de pantalla mediante `FLAG_SECURE`.
 
-## 4. Migración de Angular a React
+## 3. Evolución del frontend: Angular a React
 
-Una de las principales etapas del proyecto fue la migración del frontend original desarrollado en Angular hacia React.
+El proyecto comenzó utilizando Angular para el desarrollo de su interfaz. Posteriormente se realizó una migración a React con Vite.
 
-La migración buscó conservar la funcionalidad existente y adaptar la organización de la aplicación al nuevo framework.
+Durante esta migración se reorganizó la estructura del frontend y se incorporaron herramientas para administrar la navegación, las peticiones HTTP y los estilos.
 
-Entre los elementos migrados se encuentran:
+Principales implementaciones:
 
-- Servicios de comunicación con el backend.
-- Autenticación de usuarios.
-- Navegación entre módulos.
-- Consumo de endpoints mediante Axios.
-- Formularios y componentes de interfaz.
-- Consulta y visualización de documentos.
-- Integración con el sistema de nómina.
+- Migración de componentes y funcionalidades de Angular a React.
+- Configuración de React Router para la navegación.
+- Integración de Axios para consumir los endpoints del backend.
+- Implementación de Tailwind CSS para los estilos.
+- Centralización de la configuración de Axios para la comunicación con los servicios.
+- Integración de la autenticación y las funcionalidades de Passkeys.
 
-También se incorporó Tailwind CSS para mejorar la presentación de la interfaz y facilitar su adaptación a diferentes tamaños de pantalla.
+## 4. Backend y arquitectura
 
-La navegación cuenta con un menú lateral adaptable y un menú hamburguesa para dispositivos con pantallas pequeñas.
+El backend está desarrollado con Java 21 y Spring Boot 4.0.2.
 
-## 5. Funcionalidades principales
+Se implementaron controladores REST para exponer las funcionalidades del sistema y permitir que el frontend consuma los servicios.
 
-### 5.1 Administración de usuarios
+La separación por capas permite organizar las responsabilidades:
 
-El sistema contempla usuarios con diferentes niveles de acceso.
+- **Controller:** recibe las peticiones HTTP y expone los endpoints.
+- **Service:** concentra la lógica de negocio.
+- **Repository/Mapper:** administra el acceso a los datos mediante MyBatis.
+- **DTO:** permite transportar información entre las distintas capas.
+- **Configuraciones:** centralizan aspectos como seguridad, cifrado y conexión con otros componentes.
 
-Roles utilizados:
+La comunicación entre el frontend y el backend se realiza mediante peticiones HTTP a los endpoints REST.
 
-- `USER`
-- `ADMIN`
+## 5. Base de datos Oracle
 
-La administración de usuarios se integra con Spring Security y las operaciones correspondientes en Oracle.
+Se utiliza Oracle Database XE como motor de persistencia.
 
-### 5.2 Gestión de nómina
+Una parte importante de la lógica de acceso y procesamiento de información se encuentra implementada mediante paquetes y procedimientos almacenados en PL/SQL.
 
-El backend centraliza las operaciones relacionadas con la consulta y procesamiento de información de nómina.
+Entre los elementos utilizados se encuentran:
 
-La comunicación con Oracle se realiza mediante MyBatis, utilizando procedimientos almacenados para ejecutar las operaciones correspondientes.
+- Paquetes Oracle.
+- Procedimientos almacenados.
+- Cursores `SYS_REFCURSOR`.
+- Consultas y operaciones sobre tablas.
+- Manejo de información de empleados.
+- Almacenamiento de archivos PDF mediante BLOB.
+
+La integración con Java se realiza mediante MyBatis, permitiendo invocar las operaciones de Oracle desde el backend.
+
+## 6. Administración de nómina y empleados
+
+El sistema incorpora funcionalidades relacionadas con la administración de empleados y sus recibos de nómina.
 
 Entre las operaciones contempladas se encuentran:
 
 - Consulta de información de empleados.
-- Consulta de información de compañías.
-- Recuperación de información para los documentos de nómina.
-- Obtención de información necesaria para calcular los importes correspondientes.
-- Recuperación de datos para generar los recibos.
+- Recuperación de datos desde Oracle.
+- Administración de la información necesaria para generar los recibos.
+- Consulta y recuperación de documentos PDF.
+- Integración de los datos de empleados con los procesos de nómina.
 
-La lógica de negocio relacionada con los cálculos se encuentra implementada en PL/SQL.
+## 7. Generación de recibos PDF
 
-### 5.3 Gestión de documentos
+Se incorporó OpenPDF para generar documentos PDF correspondientes a los recibos de nómina.
 
-El sistema permite consultar y administrar documentos relacionados con los empleados.
+Los documentos generados pueden administrarse desde el backend y almacenarse en Oracle mediante campos BLOB.
 
-Se utilizan procedimientos almacenados para realizar operaciones como:
+El sistema permite recuperar los documentos para su consulta y distribución.
 
-- Consultar documentos.
-- Consultar el estado de los documentos.
-- Obtener documentos asociados a un empleado.
-- Registrar documentos.
-- Actualizar información y estados.
+## 8. Envío de recibos por correo electrónico
 
-Los estados de los documentos utilizan valores numéricos para representar las diferentes etapas del proceso.
+Se integró Spring Mail para permitir el envío de recibos de nómina mediante correo electrónico.
 
-### 5.4 Generación de recibos PDF
+Se contemplan operaciones de envío individual y masivo, utilizando la información de empleados y sus respectivos documentos.
 
-La generación de documentos se implementa en el backend mediante OpenPDF.
+También se incorporó Spring Batch para organizar el procesamiento de tareas relacionadas con los envíos.
 
-Los documentos generados se pueden almacenar en Oracle mediante columnas BLOB.
+Esto permite separar el procesamiento de los registros y administrar operaciones que involucran múltiples empleados.
 
-Para facilitar su transferencia entre el backend y el frontend, se utiliza la representación Base64 de los archivos cuando corresponde.
+## 9. Seguridad y autenticación
 
-El sistema contempla:
+Se incorporó Spring Security para administrar la autenticación y autorización de las operaciones del backend.
 
-- Generación de recibos PDF.
-- Consulta de documentos almacenados.
-- Recuperación de archivos.
-- Visualización de documentos desde la computadora.
-- Visualización de documentos desde Android.
+El sistema contempla los roles:
 
-### 5.5 Envío de recibos por correo electrónico
+- `USER`
+- `ADMIN`
 
-Se incorporó Spring Mail para permitir el envío de recibos mediante correo electrónico.
+La configuración de seguridad permite restringir el acceso a los recursos dependiendo de los permisos asignados a cada usuario.
 
-El sistema contempla dos modalidades:
+### 9.1. Cifrado de datos de empleados con CryptoUtils
 
-**Envío individual**
+Se creó una configuración denominada `CryptoUtils`, encargada de realizar el cifrado de los datos de los empleados mediante el algoritmo **AES (Advanced Encryption Standard)**.
 
-Permite procesar el envío de un documento correspondiente a un empleado.
+Esta funcionalidad agrega una capa de protección a la información personal administrada por el sistema.
 
-**Envío masivo**
+**Funcionamiento:**
 
-Permite procesar varios envíos como parte de una operación automatizada.
+- `CryptoUtils` centraliza la funcionalidad de cifrado.
+- Se utiliza AES para cifrar los datos de los empleados.
+- Al realizar consultas a los endpoints desde Postman, la información protegida se devuelve cifrada en las respuestas JSON.
+- Se realizaron pruebas mediante Postman para verificar que los datos de los empleados se reciben cifrados.
 
-El backend administra el procesamiento y la comunicación con el servicio de correo.
+Con esta implementación, las consultas realizadas al backend no muestran en texto legible los datos que se encuentran protegidos mediante el mecanismo de cifrado.
 
-### 5.6 Procesamiento programado con Spring Batch
+### 9.2. Autenticación mediante Passkeys (WebAuthn)
 
-Se incorporó Spring Batch para trabajar con procesos de envío que no necesitan ejecutarse directamente durante una interacción individual del usuario.
+Se implementó un mecanismo de autenticación mediante Passkeys para complementar el acceso tradicional al sistema.
 
-Se contemplan operaciones para:
+Esta funcionalidad utiliza el estándar WebAuthn y permite registrar y utilizar credenciales criptográficas asociadas a los usuarios.
 
-- Programar el envío de un recibo.
-- Programar envíos masivos.
-- Procesar tareas pendientes.
-- Consultar y actualizar estados de procesamiento.
+Se trabajó con los siguientes autenticadores:
 
-Entre las rutas utilizadas se encuentran:
+- Windows Hello.
+- Google Password Manager.
+- Dispositivos Android compatibles.
 
-- `/programar-envio`
-- `/programar-masivo`
+**Características implementadas:**
 
-También se incorporó programación de tareas para automatizar la ejecución de los procesos.
+- Registro de credenciales Passkey.
+- Autenticación mediante credenciales registradas.
+- Integración del flujo WebAuthn entre React y Spring Boot.
+- Almacenamiento de credenciales en Oracle.
+- Asociación de las credenciales con los usuarios del sistema.
+- Pruebas de registro y autenticación desde distintos dispositivos.
 
-## 6. Aplicación Android mediante Capacitor
+El objetivo es permitir que un usuario pueda utilizar Passkeys compatibles con sus dispositivos para autenticarse sin depender exclusivamente de una contraseña.
 
-El sistema se adaptó para ejecutarse como aplicación Android utilizando Capacitor.
+## 10. Aplicación Android mediante Capacitor
 
-Esto permite reutilizar el frontend desarrollado con React y conectarlo con el backend existente.
+Se incorporó Capacitor para integrar el frontend desarrollado en React con una aplicación Android.
 
-La aplicación móvil consume los mismos servicios REST que utiliza la versión web.
+Esto permitió reutilizar las funcionalidades del sistema web y acceder a ellas desde un dispositivo móvil.
 
-### Integración de red
+Entre las implementaciones realizadas se encuentran:
 
-Durante la integración se trabajó en:
+- Configuración del proyecto Android.
+- Integración de React con Capacitor.
+- Comunicación con el backend mediante la dirección de red del servidor.
+- Configuración para conexiones HTTPS.
+- Pruebas desde un dispositivo Android.
+- Incorporación de `FLAG_SECURE` para impedir capturas de pantalla en las vistas protegidas.
 
-- Configuración de Capacitor.
-- Comunicación entre Android y Spring Boot.
-- Conexión mediante la dirección IP de la computadora dentro de la red local.
-- Configuración de CORS.
-- Permisos de acceso a Internet.
-- Configuración del tráfico de red para el entorno de desarrollo.
-- Comunicación con el backend mediante el puerto configurado.
+La aplicación se ha probado en un dispositivo Redmi Note 14.
 
-### Protección de pantalla
+## 11. Manejo de documentos y archivos
 
-Se incorporó `FLAG_SECURE` en Android para impedir las capturas de pantalla y la grabación de pantalla en las vistas protegidas.
+El sistema utiliza Oracle para almacenar documentos PDF mediante campos BLOB.
 
-Esta medida agrega una capa de protección para la información que se visualiza desde el dispositivo móvil.
+El backend administra la recuperación de estos archivos y su posterior utilización en las funcionalidades de consulta y envío por correo electrónico.
 
-## 7. Autenticación mediante Passkeys
+En el frontend se integran las respuestas del backend para presentar o descargar los documentos correspondientes.
 
-Se incorporó un mecanismo de autenticación mediante Passkeys utilizando WebAuthn y Spring Security.
+## 12. Estructura general del sistema
 
-La finalidad es permitir que los usuarios puedan autenticarse mediante credenciales criptográficas asociadas a sus dispositivos, además del mecanismo tradicional de usuario y contraseña.
-
-### Tecnologías y componentes
-
-- WebAuthn.
-- Spring Security.
-- React.
-- JavaScript.
-- API de credenciales del navegador (`navigator.credentials`).
-- Oracle Database.
-- Credenciales de plataforma como Windows Hello y Google Password Manager.
-
-### Registro de Passkeys
-
-El proceso contempla:
-
-1. Solicitar al backend las opciones de registro.
-2. Preparar los datos binarios requeridos por WebAuthn.
-3. Invocar `navigator.credentials.create()`.
-4. Obtener la credencial generada por el autenticador.
-5. Preparar la información de registro.
-6. Enviar la credencial al backend.
-7. Persistir la información necesaria en Oracle.
-
-### Autenticación con Passkeys
-
-El proceso de autenticación contempla:
-
-1. Solicitar las opciones de autenticación al backend.
-2. Recuperar las credenciales asociadas al usuario.
-3. Preparar el desafío y las credenciales permitidas.
-4. Invocar `navigator.credentials.get()`.
-5. Obtener la respuesta criptográfica del autenticador.
-6. Enviar la respuesta al backend.
-7. Validar la autenticación mediante Spring Security.
-
-### Almacenamiento
-
-Se utilizan tablas específicas para administrar las identidades y credenciales Passkey:
-
-- `TA_PASSKEY_USUARIOS`
-- `TA_PASSKEY_CREDENCIALES`
-
-La clave privada permanece bajo el control del autenticador. El sistema conserva en Oracle los datos públicos y de identificación necesarios para verificar las autenticaciones.
-
-También se implementaron operaciones para consultar, registrar, actualizar y eliminar credenciales.
-
-### Compatibilidad entre dispositivos
-
-Se trabajó con dos escenarios:
-
-- Windows Hello para registrar y utilizar una credencial desde la computadora.
-- Google Password Manager para registrar y utilizar una credencial desde Android y otros dispositivos compatibles.
-
-Se comprobó que un mismo usuario puede conservar varias credenciales y que estas pueden utilizarse desde los dispositivos correspondientes.
-
-## 8. Acceso a Oracle mediante MyBatis
-
-La comunicación con Oracle se realiza mediante MyBatis.
-
-Se utiliza una capa de mapeo que permite ejecutar procedimientos almacenados y recuperar los resultados mediante parámetros de entrada y salida.
-
-Entre los elementos utilizados se encuentran:
-
-- Parámetros `IN`.
-- Cursores `SYS_REFCURSOR`.
-- Mapeo de resultados hacia DTO.
-- Procedimientos almacenados.
-- Paquetes PL/SQL.
-
-Esta implementación permite mantener separada la lógica de acceso a datos de los servicios de negocio desarrollados en Java.
-
-También facilita centralizar operaciones y validaciones directamente en Oracle.
-
-## 9. Pruebas
-
-El proyecto contempla pruebas utilizando JUnit 5 y Mockito.
-
-Se trabaja con pruebas para verificar:
-
-- Comportamiento de servicios.
-- Lógica de negocio.
-- Validaciones.
-- Respuestas de las operaciones.
-- Comportamiento de componentes del backend.
-
-También se han realizado verificaciones de los servicios REST y pruebas funcionales de los flujos de autenticación, documentos y Passkeys.
-
-## 10. Organización lógica del sistema
-
-El proyecto separa sus responsabilidades de la siguiente manera:
+La organización lógica del proyecto contempla los siguientes componentes:
 
 ```text
-NOMINA-BACKOFFICE
+nomina-backoffice/
 │
-├── FRONTEND
-│   ├── React
-│   ├── Vite
-│   ├── Components
-│   ├── Pages
-│   ├── Services
-│   ├── Routes
-│   └── Styles
+├── backend/
+│   ├── controllers/
+│   ├── services/
+│   ├── repositories/
+│   ├── dto/
+│   ├── config/
+│   │   └── CryptoUtils
+│   ├── security/
+│   ├── passkey/
+│   ├── batch/
+│   └── mail/
 │
-├── BACKEND
-│   ├── Controllers
-│   ├── Services
-│   ├── DTO
-│   ├── Security
-│   ├── Repositories / Mappers
-│   ├── Batch
-│   └── Configuration
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── routes/
+│   │   └── assets/
+│   └── public/
 │
-├── DATABASE
-│   ├── Tables
-│   ├── Packages
-│   └── Stored Procedures
+├── database/
+│   ├── packages/
+│   ├── procedures/
+│   └── scripts/
 │
-└── ANDROID
-    ├── Capacitor
-    └── Android Native Configuration
+└── android/
+    └── app/
 ```
 
-La estructura representa la separación funcional de los componentes, no necesariamente los nombres exactos de todos los directorios del repositorio.
+*Nota: representa la separación lógica de los componentes y no necesariamente las rutas físicas exactas del repositorio.*
 
-## 11. Ejecución del proyecto
+## 13. Ejecución del proyecto
 
 ### Requisitos
 
@@ -391,92 +257,56 @@ La estructura representa la separación funcional de los componentes, no necesar
 - Node.js y npm.
 - Oracle Database XE.
 - Android Studio, para trabajar con la aplicación Android.
-- Configuración de correo electrónico para habilitar los envíos.
 
 ### Backend
 
-Desde el directorio del backend:
-
-```bash
-mvn clean install
-```
-
-Posteriormente, iniciar la aplicación Spring Boot desde el entorno de desarrollo o mediante Maven:
-
-```bash
-mvn spring-boot:run
-```
-
-Es necesario configurar previamente la conexión a Oracle y los parámetros de los servicios externos utilizados por el sistema.
+1. Configurar la conexión con Oracle Database.
+2. Verificar que los paquetes, procedimientos y objetos necesarios existan en la base de datos.
+3. Configurar las propiedades de conexión del backend.
+4. Ejecutar la aplicación Spring Boot desde el entorno de desarrollo o mediante Maven.
 
 ### Frontend
 
-Desde el directorio del frontend:
-
-```bash
-npm install
-```
-
-Iniciar el servidor de desarrollo:
-
-```bash
-npm run dev
-```
-
-El frontend debe apuntar a la dirección del backend correspondiente al entorno de ejecución.
+1. Acceder al directorio del frontend.
+2. Instalar las dependencias con `npm install`.
+3. Configurar la dirección del backend en los servicios correspondientes.
+4. Iniciar el entorno de desarrollo con `npm run dev`.
 
 ### Android
 
-La aplicación móvil utiliza Capacitor para integrar el frontend con el proyecto Android.
+1. Configurar el proyecto de Capacitor.
+2. Sincronizar los recursos del frontend.
+3. Abrir el proyecto Android mediante Android Studio.
+4. Ejecutar la aplicación en un dispositivo compatible.
 
-La configuración y compilación se realizan desde el proyecto móvil mediante las herramientas de Android y Capacitor.
+## 14. Aprendizajes y evolución técnica
 
-## 12. Consideraciones de seguridad
+El desarrollo de este sistema ha permitido trabajar con distintas tecnologías y prácticas de desarrollo de software.
 
-El sistema incorpora diferentes medidas para proteger la información:
+Entre los principales aprendizajes se encuentran:
 
-- Autenticación y autorización mediante Spring Security.
-- Separación de roles `USER` y `ADMIN`.
-- Validación de autenticaciones mediante Passkeys.
-- Uso de credenciales criptográficas WebAuthn.
-- Control de acceso a servicios REST.
-- Protección de pantalla mediante `FLAG_SECURE` en Android.
-- Configuración de comunicación entre frontend y backend.
-- Almacenamiento de información de credenciales en Oracle.
+- Migración de una aplicación Angular a React.
+- Desarrollo de servicios REST con Spring Boot.
+- Integración de Java con Oracle mediante MyBatis.
+- Implementación de lógica de negocio con PL/SQL.
+- Generación y almacenamiento de documentos PDF.
+- Automatización de procesos mediante Spring Batch.
+- Integración de servicios de correo electrónico.
+- Implementación de seguridad con Spring Security.
+- Cifrado AES de información de empleados.
+- Implementación de autenticación Passkeys mediante WebAuthn.
+- Desarrollo de aplicaciones Android con Capacitor.
+- Integración entre aplicaciones web, móviles y servicios backend.
 
-Las configuraciones de red y los certificados utilizados durante el desarrollo deben adecuarse antes de cualquier despliegue en producción.
+## 15. Trabajo futuro
 
-## 13. Evolución del proyecto
+El proyecto puede continuar evolucionando mediante mejoras en su arquitectura, seguridad, mantenibilidad y automatización.
 
-Nómina Backoffice ha evolucionado mediante distintas etapas:
+Entre las posibles líneas de evolución se encuentran:
 
-1. Desarrollo inicial del sistema utilizando Angular.
-2. Implementación del backend con Spring Boot.
-3. Integración con Oracle XE y procedimientos almacenados PL/SQL.
-4. Incorporación de MyBatis para el acceso a datos.
-5. Implementación de autenticación y control de roles.
-6. Desarrollo de generación y consulta de recibos PDF.
-7. Integración del envío de documentos por correo electrónico.
-8. Incorporación de procesamiento programado mediante Spring Batch.
-9. Migración del frontend de Angular a React.
-10. Adaptación de la interfaz para dispositivos móviles.
-11. Integración de Capacitor para generar la aplicación Android.
-12. Implementación de protección contra capturas de pantalla.
-13. Incorporación de autenticación mediante Passkeys y WebAuthn.
-14. Pruebas de registro y autenticación con Windows Hello y Google Password Manager.
-
-## 14. Estado y alcance
-
-El proyecto cuenta con una implementación funcional de sus principales componentes y ha evolucionado mediante pruebas e integración de tecnologías adicionales.
-
-La ejecución en producción requiere completar y verificar las configuraciones específicas del entorno de despliegue, certificados HTTPS, credenciales externas, disponibilidad de Oracle, correo electrónico y demás servicios necesarios.
-
----
-
-## Autoría y propósito
-
-Nómina Backoffice es un proyecto de desarrollo orientado a integrar tecnologías del ecosistema Java y JavaScript en una solución de gestión de nómina.
-
-Su desarrollo ha permitido trabajar con arquitectura backend, integración de bases de datos empresariales, procedimientos almacenados, procesamiento automatizado, generación documental, aplicaciones móviles y mecanismos modernos de autenticación.
-
-**Tecnologías principales:** Java, Spring Boot, Spring Security, Spring Batch, MyBatis, Oracle PL/SQL, React, Vite, Axios, Tailwind CSS, Capacitor y Android.
+- Mejorar la separación de responsabilidades entre módulos.
+- Ampliar las pruebas automatizadas.
+- Fortalecer los mecanismos de seguridad.
+- Optimizar los procesos de generación y envío de recibos.
+- Continuar mejorando la experiencia de usuario en web y Android.
+- Evaluar una futura migración hacia una arquitectura de microservicios.
