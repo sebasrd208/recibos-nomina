@@ -25,9 +25,6 @@ export const obtenerOpcionesRegistro = async () => {
 export const crearCredencialPasskey = async () => {
 
     const opciones = await obtenerOpcionesRegistro();
-    console.log("Opciones de registro: "+JSON.stringify(opciones));
-    console.log("Credenciales extraidas: "+opciones.excludeCredentials);
-
     opciones.challenge = base64UrlABytes(opciones.challenge);
 
     opciones.user.id = base64UrlABytes(opciones.user.id);
@@ -37,19 +34,36 @@ export const crearCredencialPasskey = async () => {
             ...credencial,
             id: base64UrlABytes(credencial.id)
         })
-    );    
+    );
 
     const credencial = await navigator.credentials.create({
         publicKey: opciones
     });
 
-    console.log("Credencial creada:", credencial);
-    console.log("Authenticator attachment:", credencial?.authenticatorAttachment);
+    const transports = credencial.response.getTransports?.() || [];
 
-    return credencial;
+    console.log("Transportes de la credencial:", transports);
+
+    console.log("Credencial creada: " + JSON.stringify(credencial));
+    console.log("Authenticator attachment:", credencial?.authenticatorAttachment);
+    console.log(
+        "Client Extension Results:" +
+        JSON.stringify(credencial?.getClientExtensionResults())
+    );
+
+    console.log("Transportes de la credencial:" + JSON.stringify(credencial.response.getTransports()));
+
+    //return credencial;
+    return {
+        credential: credencial,
+        transports,
+        clientExtensionResults: credencial.getClientExtensionResults()
+    };
 };
 
-export const registrarCredencialPasskey = async (credencial) => {
+export const registrarCredencialPasskey = async (datosCredencial) => {
+    const credencial = datosCredencial.credential;
+
     const datos = {
         publicKey: {
             credential: {
@@ -58,10 +72,10 @@ export const registrarCredencialPasskey = async (credencial) => {
                 response: {
                     attestationObject: credencial.response.attestationObject,
                     clientDataJSON: credencial.response.clientDataJSON,
-                    transports: credencial.response.transports
+                    transports: datosCredencial.transports
                 },
                 type: credencial.type,
-                clientExtensionResults: credencial.clientExtensionResults,
+                clientExtensionResults: datosCredencial.clientExtensionResults,
                 authenticatorAttachment: credencial.authenticatorAttachment
             },
             label: 'Google Password Manager'
@@ -69,10 +83,10 @@ export const registrarCredencialPasskey = async (credencial) => {
     };
 
     const respuesta = await api.post('/webauthn/register', datos);
-
     return respuesta.data;
 };
 
+//transports: credencial.response.transports
 export const consultarPasskeyDisponible = async (usuario) => {
     const respuesta = await api.get('/usuarios/passkey/disponible', {
         params: { usuario }

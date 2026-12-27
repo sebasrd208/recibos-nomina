@@ -195,13 +195,7 @@ function Login() {
              hover:bg-green-700 disabled:opacity-50
              flex items-center justify-center gap-2">
           <KeyRound size={20} />
-          {loading ? 'Autenticando' + dots : 'Iniciar con llave de acceso'}
-          {/*{loading
-            ? 'Autenticando'+dots 
-            : usuario.trim() && !passkeyEnabled
-              ? 'Llave desactivada'
-              : 'Iniciar con llave de acceso'}*/}
-
+          {loading ? 'Autenticando' + dots : 'Usar llave de acceso'}
         </button>
         <br />
 
