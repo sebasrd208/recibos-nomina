@@ -25,6 +25,8 @@ export const obtenerOpcionesRegistro = async () => {
 export const crearCredencialPasskey = async () => {
 
     const opciones = await obtenerOpcionesRegistro();
+    console.log("Opciones de registro: "+JSON.stringify(opciones));
+    console.log("Credenciales extraidas: "+opciones.excludeCredentials);
 
     opciones.challenge = base64UrlABytes(opciones.challenge);
 
@@ -40,6 +42,9 @@ export const crearCredencialPasskey = async () => {
     const credencial = await navigator.credentials.create({
         publicKey: opciones
     });
+
+    console.log("Credencial creada:", credencial);
+    console.log("Authenticator attachment:", credencial?.authenticatorAttachment);
 
     return credencial;
 };

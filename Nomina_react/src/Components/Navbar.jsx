@@ -159,14 +159,10 @@ function Navbar() {
 
       // 3. Registrar la credencial en Spring Security
       await registrarCredencialPasskey(credencialJSON);
+      const estado = await obtenerEstadoPasskey(username);
 
       setTienePasskey(true);
-
-      await Swal.fire({
-        title: 'Passkey registrada',
-        text: 'Tu llave de acceso se registró correctamente.',
-        icon: 'success'
-      });
+      setPasskeyEnabled(Number(estado.passkeyEnabled) === 1);      
 
     } catch (error) {
       console.error(
@@ -197,14 +193,6 @@ function Navbar() {
       });
 
       setPasskeyEnabled(nuevoEstado);
-
-      Swal.fire({
-        icon: 'success',
-        title: nuevoEstado ? 'Passkey habilitada' : 'Passkey deshabilitada',
-        text: nuevoEstado
-          ? 'Ya puedes iniciar sesión con tu llave de acceso.'
-          : 'El inicio de sesión con Passkey ha sido deshabilitado.'
-      });
 
     } catch (error) {
       console.error('Error al actualizar el estado de Passkey:', error);
@@ -328,10 +316,10 @@ function Navbar() {
                           {consultandoPasskey
                             ? 'Consultando...'
                             : !tienePasskey
-                              ? 'Registra tu Passkey'
+                              ? 'Crea tu llave de acceso'
                               : passkeyEnabled
-                                ? 'Passkey habilitada'
-                                : 'Passkey desactivada'}
+                                ? 'Habilitado'
+                                : 'Deshabilitado'}
                         </p>
                       </div>
 
@@ -541,10 +529,10 @@ function Navbar() {
                 {consultandoPasskey
                   ? 'Consultando...'
                   : !tienePasskey
-                    ? 'Registra tu Passkey'
+                    ? 'Crea tu llave de acceso'
                     : passkeyEnabled
-                      ? 'Passkey habilitada'
-                      : 'Passkey desactivada'}
+                      ? 'Habilitado'
+                      : 'Deshabilitado'}
               </p>
             </div>
 
@@ -732,10 +720,10 @@ function Navbar() {
                 {consultandoPasskey
                   ? 'Consultando...'
                   : !tienePasskey
-                    ? 'Registra tu Passkey'
+                    ? 'Crea tu llave de acceso'
                     : passkeyEnabled
-                      ? 'Passkey habilitada'
-                      : 'Passkey desactivada'}
+                      ? 'Habilitado'
+                      : 'Deshabilitado'}
               </p>
             </div>
 

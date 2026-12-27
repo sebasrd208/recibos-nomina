@@ -5,7 +5,7 @@ import { consultarPasskeyDisponible, autenticarConPasskey, obtenerEstadoPasskey 
 import { KeyRound, LogIn } from 'lucide-react';
 
 function Login() {
-  
+
   const [tienePasskey, setTienePasskey] = useState(false);
   const [passkeyEnabled, setPasskeyEnabled] = useState(false);
   const [consultandoPasskey, setConsultandoPasskey] = useState(false);
@@ -28,6 +28,10 @@ function Login() {
   const navigate = useNavigate();
 
   const probarAutenticacionPasskey = async () => {
+    if (!passkeyEnabled) {
+      setMensaje('Tu llave de acceso esta desactivada');
+      return;
+    }
     setMensaje('');
     setLoading(true);
 
@@ -109,7 +113,7 @@ function Login() {
   }, [loading]);
 
   const handleLogin = async (e) => {
-    e.preventDefault();
+    e.preventDefault();    
     setMensaje('');
     setLoading(true);
 
@@ -186,16 +190,17 @@ function Login() {
         <button
           type="button"
           onClick={probarAutenticacionPasskey}
-          disabled={loading || !tienePasskey || consultandoPasskey || !passkeyEnabled}
+          disabled={loading || !tienePasskey || consultandoPasskey}
           className="w-full bg-green-600 text-white p-3 rounded-lg mt-3
              hover:bg-green-700 disabled:opacity-50
              flex items-center justify-center gap-2">
           <KeyRound size={20} />
-          {loading
+          {loading ? 'Autenticando' + dots : 'Iniciar con llave de acceso'}
+          {/*{loading
             ? 'Autenticando'+dots 
             : usuario.trim() && !passkeyEnabled
               ? 'Llave desactivada'
-              : 'Iniciar con llave de acceso'}
+              : 'Iniciar con llave de acceso'}*/}
 
         </button>
         <br />
