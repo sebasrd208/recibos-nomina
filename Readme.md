@@ -17,7 +17,17 @@ El proyecto también funciona como entorno de aprendizaje e implementación de t
 - Autenticación mediante contraseñas y Passkeys.
 - Desarrollo de aplicaciones móviles.
 
-## 2. Tecnologías utilizadas
+## 2. Experiencia y responsabilidades
+
+En este proyecto participé en el desarrollo de una solución de nómina, trabajando desde la lógica de negocio en Oracle hasta su integración con el frontend y la aplicación móvil. Me encargué de implementar funcionalidades para la consulta y administración de recibos, así como de integrar paquetes y procedimientos almacenados con Spring Boot mediante MyBatis y una arquitectura por capas.
+
+También trabajé en la seguridad de la aplicación mediante Spring Security, gestión de roles, JWT y autenticación con Passkeys. Implementé procesos automatizados con Spring Batch, generación de recibos PDF con OpenPDF y envío individual y masivo de documentos mediante correo electrónico.
+
+En frontend trabajé con React y Axios para consumir los servicios REST, además de adaptar la aplicación a Android mediante Capacitor. Para habilitar las pruebas desde dispositivos móviles, configuré la comunicación entre el teléfono y el backend a través de la red Wi-Fi local, incluyendo direcciones IP, reglas de Firewall, CORS y certificados HTTPS.
+
+Finalmente, incorporé pruebas unitarias en backend y frontend y utilicé SonarQube para revisar la calidad del código y dar seguimiento a la cobertura de pruebas.
+
+## 3. Tecnologías utilizadas
 
 ### Backend
 
@@ -30,6 +40,8 @@ El proyecto también funciona como entorno de aprendizaje e implementación de t
 - OpenPDF 2.0.3.
 - JUnit 5.
 - Mockito.
+- SonarQube.
+- JaCoCo.
 - Maven.
 
 ### Frontend
@@ -57,7 +69,7 @@ El proyecto también funciona como entorno de aprendizaje e implementación de t
 - Integración de la aplicación con el backend mediante conexión de red.
 - Protección de pantalla mediante `FLAG_SECURE`.
 
-## 3. Evolución del frontend: Angular a React
+## 4. Evolución del frontend: Angular a React
 
 El proyecto comenzó utilizando Angular para el desarrollo de su interfaz. Posteriormente se realizó una migración a React con Vite.
 
@@ -72,7 +84,7 @@ Principales implementaciones:
 - Centralización de la configuración de Axios para la comunicación con los servicios.
 - Integración de la autenticación y las funcionalidades de Passkeys.
 
-## 4. Backend y arquitectura
+## 5. Backend y arquitectura
 
 El backend está desarrollado con Java 21 y Spring Boot 4.0.2.
 
@@ -88,7 +100,7 @@ La separación por capas permite organizar las responsabilidades:
 
 La comunicación entre el frontend y el backend se realiza mediante peticiones HTTP a los endpoints REST.
 
-## 5. Base de datos Oracle
+## 6. Base de datos Oracle
 
 Se utiliza Oracle Database XE como motor de persistencia.
 
@@ -105,7 +117,7 @@ Entre los elementos utilizados se encuentran:
 
 La integración con Java se realiza mediante MyBatis, permitiendo invocar las operaciones de Oracle desde el backend.
 
-## 6. Administración de nómina y empleados
+## 7. Administración de nómina y empleados
 
 El sistema incorpora funcionalidades relacionadas con la administración de empleados y sus recibos de nómina.
 
@@ -117,7 +129,7 @@ Entre las operaciones contempladas se encuentran:
 - Consulta y recuperación de documentos PDF.
 - Integración de los datos de empleados con los procesos de nómina.
 
-## 7. Generación de recibos PDF
+## 8. Generación de recibos PDF
 
 Se incorporó OpenPDF para generar documentos PDF correspondientes a los recibos de nómina.
 
@@ -125,7 +137,7 @@ Los documentos generados pueden administrarse desde el backend y almacenarse en 
 
 El sistema permite recuperar los documentos para su consulta y distribución.
 
-## 8. Envío de recibos por correo electrónico
+## 9. Envío de recibos por correo electrónico
 
 Se integró Spring Mail para permitir el envío de recibos de nómina mediante correo electrónico.
 
@@ -135,7 +147,7 @@ También se incorporó Spring Batch para organizar el procesamiento de tareas re
 
 Esto permite separar el procesamiento de los registros y administrar operaciones que involucran múltiples empleados.
 
-## 9. Seguridad y autenticación
+## 10. Seguridad y autenticación
 
 Se incorporó Spring Security para administrar la autenticación y autorización de las operaciones del backend.
 
@@ -184,7 +196,7 @@ Se trabajó con los siguientes autenticadores:
 
 El objetivo es permitir que un usuario pueda utilizar Passkeys compatibles con sus dispositivos para autenticarse sin depender exclusivamente de una contraseña.
 
-## 10. Aplicación Android mediante Capacitor
+## 11. Aplicación Android mediante Capacitor
 
 Se incorporó Capacitor para integrar el frontend desarrollado en React con una aplicación Android.
 
@@ -201,7 +213,29 @@ Entre las implementaciones realizadas se encuentran:
 
 La aplicación se ha probado en un dispositivo Redmi Note 14.
 
-## 11. Manejo de documentos y archivos
+## 12. Pruebas y calidad del código
+
+Se incorporaron pruebas automatizadas para validar el comportamiento de los componentes principales y reducir el riesgo de regresiones durante los cambios del sistema.
+
+### Backend
+
+- JUnit 5 para desarrollar y ejecutar pruebas unitarias.
+- Mockito para simular dependencias y aislar los componentes bajo prueba.
+- Pruebas de controladores, servicios y lógica de negocio, según el componente.
+
+### Frontend
+
+- Pruebas unitarias para validar componentes y funcionalidades de la interfaz.
+
+### Análisis con SonarQube
+
+Se utilizó SonarQube como herramienta de análisis estático para revisar la calidad del código, identificar posibles problemas y consultar métricas del proyecto.
+
+La cobertura de las pruebas del backend se recopiló mediante JaCoCo para que los resultados pudieran utilizarse en el análisis de calidad. SonarQube permitió revisar, entre otros aspectos, la cobertura reportada, mantenibilidad y posibles incidencias detectadas por el análisis.
+
+La ejecución del análisis depende de la configuración del proyecto y de que los reportes de pruebas y cobertura estén generados antes de enviarlos a SonarQube.
+
+## 13. Manejo de documentos y archivos
 
 El sistema utiliza Oracle para almacenar documentos PDF mediante campos BLOB.
 
@@ -209,7 +243,7 @@ El backend administra la recuperación de estos archivos y su posterior utilizac
 
 En el frontend se integran las respuestas del backend para presentar o descargar los documentos correspondientes.
 
-## 12. Estructura general del sistema
+## 14. Estructura general del sistema
 
 La organización lógica del proyecto contempla los siguientes componentes:
 
@@ -248,7 +282,7 @@ nomina-backoffice/
 
 *Nota: representa la separación lógica de los componentes y no necesariamente las rutas físicas exactas del repositorio.*
 
-## 13. Ejecución del proyecto
+## 15. Ejecución del proyecto
 
 ### Requisitos
 
@@ -279,7 +313,7 @@ nomina-backoffice/
 3. Abrir el proyecto Android mediante Android Studio.
 4. Ejecutar la aplicación en un dispositivo compatible.
 
-## 14. Aprendizajes y evolución técnica
+## 16. Aprendizajes y evolución técnica
 
 El desarrollo de este sistema ha permitido trabajar con distintas tecnologías y prácticas de desarrollo de software.
 
@@ -297,8 +331,10 @@ Entre los principales aprendizajes se encuentran:
 - Implementación de autenticación Passkeys mediante WebAuthn.
 - Desarrollo de aplicaciones Android con Capacitor.
 - Integración entre aplicaciones web, móviles y servicios backend.
+- Configuración de comunicación móvil mediante Wi-Fi, Firewall, CORS y HTTPS.
+- Desarrollo de pruebas automatizadas y análisis de calidad con SonarQube y JaCoCo.
 
-## 15. Trabajo futuro
+## 17. Trabajo futuro
 
 El proyecto puede continuar evolucionando mediante mejoras en su arquitectura, seguridad, mantenibilidad y automatización.
 

@@ -8,23 +8,21 @@ import org.mockito.InjectMocks;
 import org.junit.jupiter.api.Test;
 import com.example.mybatis.dto.Rol;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doAnswer;
 import com.example.mybatis.dto.UsuariosDTO;
-import static org.mockito.Mockito.anyString;
 import com.example.mybatis.mappers.MapeoGeneral;
 import static org.mockito.ArgumentMatchers.anyMap;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 @ExtendWith(MockitoExtension.class)
@@ -128,11 +126,16 @@ public class UsuariosServiceTest {
         when(encoder.matches("incorrecta", "HASH123"))
                 .thenReturn(false);
 
-        UsuariosDTO resultado = spyService.login("sebas", "incorrecta");
+        BadCredentialsException exception =
+                assertThrows(
+                        BadCredentialsException.class,
+                        () -> spyService.login("sebas", "incorrecta")
+                );
 
-        assertNull(resultado);
-
-        verify(encoder).matches("incorrecta", "HASH123");
+        assertEquals(
+                "Datos de acceso incorrectos",
+                exception.getMessage()
+        );
     }
 
     @Test
@@ -144,11 +147,16 @@ public class UsuariosServiceTest {
                 .when(spyService)
                 .obtenerUsuario("sebas");
 
-        UsuariosDTO resultado = spyService.login("sebas", "123456");
+        RuntimeException exception =
+                assertThrows(
+                        RuntimeException.class,
+                        () -> spyService.login("sebas", "123456")
+                );
 
-        assertNull(resultado);
-
-        verify(encoder, never()).matches(anyString(), anyString());
+        assertEquals(
+                "No existe el usuario",
+                exception.getMessage()
+        );
     }
 
     @Test

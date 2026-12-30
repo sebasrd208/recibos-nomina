@@ -1,72 +1,71 @@
 package com.example.mybatis.service;
 
 import java.util.List;
+import org.mockito.Mock;
 import java.util.HexFormat;
-
+import org.mockito.InjectMocks;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.springframework.security.web.webauthn.api.Bytes;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.springframework.security.web.webauthn.api.CredentialRecord;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 public class PasskeyCredentialRepositoryTest {
 
-    @Autowired
-    PasskeyCredentialRepository repository;
+    @Mock
+    private PassKeyService passKeyService;
+
+    @InjectMocks
+    private PasskeyCredentialRepository repository;
 
     @Test
-    void probarFindByCredentialId() {
+    void probarFindByCredentialId_debeRetornarNullSiNoExiste() {
 
-        String credentialId = "AQUI_TU_CREDENTIAL_ID";
+        Bytes credentialId = new Bytes(new byte[]{1, 2, 3});
 
-        Bytes id = Bytes.fromBase64(credentialId);
+        when(passKeyService.obtenerCredencial(anyString()))
+                .thenReturn(null);
 
         CredentialRecord resultado =
-                repository.findByCredentialId(id);
+                repository.findByCredentialId(credentialId);
 
-        assertNotNull(resultado);
+        assertNull(resultado);
 
-        System.out.println("Credencial recuperada:");
-        System.out.println("ID: " +
-                resultado.getCredentialId().toBase64UrlString());
-        System.out.println("Tipo: " +
-                resultado.getCredentialType().getValue());
-        System.out.println("Sign count: " +
-                resultado.getSignatureCount());
+        verify(passKeyService).obtenerCredencial(
+                credentialId.toBase64UrlString()
+        );
     }
 
     @Test
-    void probarFindByUserId() {
+    void probarFindByUserId_debeRetornarListaVaciaSiNoExistenCredenciales() {
 
-        String webauthnUserId = "6098714F5EEBEFEC0B2C54F481291DC2F9F7EFA0054FD98C7E7C7E0114A24D22";
+        String webauthnUserId =
+                "6098714F5EEBEFEC0B2C54F481291DC2F9F7EFA0054FD98C7E7C7E0114A24D22";
 
         Bytes userId = new Bytes(
                 HexFormat.of().parseHex(webauthnUserId)
         );
 
+        when(passKeyService.obtenerCredenciales(
+                webauthnUserId.toLowerCase()
+        )).thenReturn(List.of());
+
         List<CredentialRecord> resultados =
                 repository.findByUserId(userId);
 
         assertNotNull(resultados);
-        assertFalse(resultados.isEmpty());
+        assertTrue(resultados.isEmpty());
 
-        System.out.println("Credenciales recuperadas: "
-                + resultados.size());
-
-        resultados.forEach(credencial -> {
-            System.out.println(
-                    "ID: " + credencial.getCredentialId()
-                            .toBase64UrlString()
-            );
-            System.out.println(
-                    "Tipo: " +
-                            credencial.getCredentialType().getValue()
-            );
-        });
+        verify(passKeyService).obtenerCredenciales(
+                webauthnUserId.toLowerCase()
+        );
     }
 }
 

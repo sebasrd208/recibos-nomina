@@ -1,6 +1,8 @@
 package com.example.mybatis.controller;
 
 import java.util.List;
+import java.util.Map;
+
 import org.mockito.Mock;
 import org.mockito.InjectMocks;
 import org.junit.jupiter.api.Test;
@@ -36,7 +38,7 @@ public class UsuariosControllerTest {
 
         assertEquals(HttpStatus.CREATED, respuesta.getStatusCode());
         assertEquals(
-                "{\"Mensaje\":\"Registro exitoso\"}",
+                Map.of("mensaje", "Registro exitoso"),
                 respuesta.getBody()
         );
 
@@ -54,7 +56,7 @@ public class UsuariosControllerTest {
 
         assertEquals(HttpStatus.CREATED, respuesta.getStatusCode());
         assertEquals(
-                "{\"Mensaje\":\"Actualización exitosa\"}",
+                Map.of("mensaje", "Actualización exitosa"),
                 respuesta.getBody()
         );
 
@@ -69,8 +71,7 @@ public class UsuariosControllerTest {
 
         ResponseEntity<?> respuesta = controller.actualizarPassword(username, password);
         assertEquals(HttpStatus.OK, respuesta.getStatusCode());
-        assertEquals(
-                "{\"Mensaje\":\"Se actualizó la contraseña del usuario "+username+"\"}",
+        assertEquals(Map.of("mensaje", "Se actualizó la contraseña del usuario "+username),
                 respuesta.getBody()
         );
 
@@ -146,7 +147,7 @@ public class UsuariosControllerTest {
 
         assertEquals(HttpStatus.CREATED, respuesta.getStatusCode());
         assertEquals(
-                "{\"Mensaje\":\"Usuario eliminado de manera exitosa\"}",
+                Map.of("mensaje", "Usuario eliminado de manera exitosa"),
                 respuesta.getBody()
         );
 

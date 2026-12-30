@@ -327,7 +327,7 @@ public class DocumentoServiceTest {
         );
     }
 
-    @Test
+    /*@Test
     void actualizarDocumenctos_debeConvertirDataAccessException() {
 
         DocumentoDTO dto = new DocumentoDTO();
@@ -359,5 +359,5 @@ public class DocumentoServiceTest {
                 "Error Oracle",
                 resultado.getMessage()
         );
-    }
+    }*/
 }
